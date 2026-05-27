@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صيداليه فريند | الأدوية غير المستخدمة</title>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --bg: #f3f8f7;
+      --card: #ffffff;
+      --text: #102a2a;
+      --muted: #64748b;
+      --border: #dbe7e5;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --success: #16a34a;
+      --warning: #f59e0b;
+      --shadow: 0 18px 45px rgba(15, 118, 110, 0.14);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(20, 184, 166, 0.18), transparent 32%),
+        linear-gradient(135deg, #eefaf8 0%, #f7fbfb 48%, #eef7ff 100%);
+      color: var(--text);
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 18px 50px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow:
+        0 8px 20px rgba(15, 118, 110, 0.18),
+        0 2px 6px rgba(0,0,0,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 25px;
+      line-height: 1.2;
+    }
+
+    .brand-title p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0f766e, #14b8a6);
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 10px 22px rgba(15, 118, 110, 0.22);
+      transition: 0.25s ease;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .home-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(15, 118, 110, 0.3);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 15px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--muted);
+      font-size: 14px;
+      backdrop-filter: blur(10px);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 5px rgba(22, 163, 74, 0.12);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(219, 231, 229, 0.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      overflow: hidden;
+    }
+
+    .side-card {
+      padding: 28px;
+      position: sticky;
+      top: 18px;
+    }
+
+    .side-logo {
+      width: 148px;
+      height: 148px;
+      border-radius: 38px;
+      margin: 0 auto 18px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      box-shadow: 0 16px 34px rgba(15, 118, 110, 0.18);
+      border: 1px solid var(--border);
+    }
+
+    .side-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .side-card h2 {
+      margin: 0;
+      text-align: center;
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    .side-card p {
+      margin: 8px 0 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .mini-stat {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: right;
+      background: #fbffff;
+    }
+
+    .mini-stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 18px;
+      word-break: break-word;
+      color: var(--text);
+    }
+
+    .content-card {
+      padding: 0;
+    }
+
+    .card-header {
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .card-header p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 16px;
+      padding: 13px 22px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 15px;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-family: inherit;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      color: white;
+      box-shadow: 0 14px 26px rgba(15, 118, 110, 0.24);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 32px rgba(15, 118, 110, 0.3);
+    }
+
+    .btn-secondary {
+      background: #ecfeff;
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+    }
+
+    .btn-secondary:hover {
+      background: #ccfbf1;
+    }
+
+    .btn-danger {
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .btn-danger:hover {
+      background: #fecaca;
+      transform: translateY(-2px);
+    }
+
+    .medicine-area {
+      padding: 24px 28px 28px;
+    }
+
+    .alert {
+      margin: 0 0 18px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      display: none;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert.error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .alert.success {
+      background: #ecfdf5;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+    }
+
+    .empty-box {
+      display: none;
+      text-align: center;
+      padding: 34px 18px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: #fbffff;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .empty-box.show {
+      display: block;
+    }
+
+    .medicine-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .medicine-card {
+      background: #fbffff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      transition: 0.2s ease;
+    }
+
+    .medicine-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(15, 118, 110, 0.12);
+    }
+
+    .medicine-row {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+      cursor: pointer;
+      text-align: right;
+      font-family: inherit;
+    }
+
+    .medicine-main {
+      min-width: 0;
+    }
+
+    .medicine-title {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .medicine-date {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .row-side {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mini-images {
+      width: 58px;
+      height: 58px;
+      border-radius: 17px;
+      background: #f1f5f9;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      padding: 3px;
+      border: 1px solid var(--border);
+    }
+
+    .mini-images img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .mini-images.empty {
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      font-size: 24px;
+    }
+
+    .arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      transition: 0.2s ease;
+    }
+
+    .medicine-card.open .arrow {
+      transform: rotate(180deg);
+    }
+
+    .medicine-details {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .medicine-card.open .medicine-details {
+      display: block;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .detail-item {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: right;
+      background: #ffffff;
+    }
+
+    .detail-label {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .detail-value {
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    .section-title {
+      margin: 18px 0 10px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #164e4a;
+    }
+
+    .thumb-box {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .thumb {
+      min-width: 72px;
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: #f1f5f9;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .thumb:hover {
+      transform: translateY(-2px);
+      border-color: #99f6e4;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .strips-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .strip-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+
+    .medicine-actions {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(240, 253, 250, 0.72);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .loading-overlay.show {
+      display: flex;
+    }
+
+    .loader-box {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 30px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 4px solid #ccfbf1;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 18px;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow: auto;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+      text-align: right;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .close-btn {
+      border: none;
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--text);
+      font-size: 22px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .image-viewer-main {
+      width: 100%;
+      background: #0f172a;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+    }
+
+    .image-viewer-main img {
+      width: 100%;
+      display: block;
+      max-height: 65vh;
+      object-fit: contain;
+    }
+
+    .viewer-thumbs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-top: 12px;
+      padding-bottom: 4px;
+    }
+
+    .viewer-thumb {
+      min-width: 58px;
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      background: #f1f5f9;
+    }
+
+    .viewer-thumb.active {
+      border-color: var(--primary);
+    }
+
+    .viewer-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .qr-box {
+      text-align: center;
+      padding: 6px 0 0;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .qr-card {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      border-radius: 22px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 16px 34px rgba(15, 118, 110, 0.12);
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    #qrcode {
+      width: 240px;
+      height: 240px;
+      max-width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    #qrcode canvas,
+    #qrcode img {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+
+    .confirm-text {
+      color: var(--muted);
+      line-height: 1.8;
+      margin: 0 0 18px;
+      font-size: 15px;
+    }
+
+    .confirm-name {
+      color: var(--text);
+      font-weight: 900;
+      margin-top: 8px;
+      display: block;
+    }
+
+    .confirm-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .side-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .page {
+        padding: 18px 12px 40px;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .brand {
+        justify-content: flex-start;
+      }
+
+      .top-actions {
+        justify-content: stretch;
+      }
+
+      .home-btn,
+      .status-pill {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+      }
+
+      .medicine-area {
+        padding: 18px;
+      }
+
+      .details-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .medicine-row {
+        grid-template-columns: 1fr;
+      }
+
+      .row-side {
+        justify-content: space-between;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .side-logo {
+        width: 132px;
+        height: 132px;
+        border-radius: 34px;
+      }
+
+      .medicine-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .confirm-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-overlay {
+        padding: 14px;
+        align-items: center;
+      }
+
+      .modal {
+        width: 100%;
+        max-width: 94vw;
+        border-radius: 24px;
+        padding: 16px;
+        overflow-x: hidden;
+      }
+
+      .modal-header {
+        align-items: flex-start;
+      }
+
+      .modal-title {
+        font-size: 19px;
+        line-height: 1.5;
+        max-width: calc(100% - 52px);
+      }
+
+      .qr-card {
+        width: 100%;
+        padding: 14px;
+        border-radius: 20px;
+      }
+
+      #qrcode {
+        width: min(74vw, 250px);
+        height: min(74vw, 250px);
+      }
+    }
+
+    @media (max-width: 380px) {
+      .modal {
+        max-width: 96vw;
+        padding: 14px;
+      }
+
+      .modal-title {
+        font-size: 18px;
+      }
+
+      .qr-card {
+        padding: 12px;
+      }
+
+      #qrcode {
+        width: min(70vw, 230px);
+        height: min(70vw, 230px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loader-box">
+      <div class="spinner"></div>
+      <span id="loadingText">جاري تحميل الأدوية...</span>
+    </div>
+  </div>
+
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">
+          <img src="imegs/logo.png" alt="Logo">
+        </div>
+
+        <div class="brand-title">
+          <h1>صيداليه فريند</h1>
+          <p>Saydaleya Friend | الأدوية غير المستخدمة</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <a href="home.html" class="home-btn">🏠 الرئيسية</a>
+
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span id="sessionStatus">متصل بالحساب</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="layout">
+      <aside class="card side-card">
+        <div class="side-logo">
+          <img src="imegs/logo.png" alt="Saydaleya Friend Logo">
+        </div>
+
+        <h2>الأدوية المتاحة</h2>
+        <p>كل الأدوية الظاهرة هنا غير مستخدمة ومتاحة للتسليم.</p>
+
+        <div class="mini-stats">
+          <div class="mini-stat">
+            <span>عدد الأدوية غير المستخدمة</span>
+            <strong id="sideMedicineCount">---</strong>
+          </div>
+
+          <div class="mini-stat">
+            <span>آخر تحديث</span>
+            <strong id="sideLastUpdate">---</strong>
+          </div>
+        </div>
+      </aside>
+
+      <section class="card content-card">
+        <div class="card-header">
+          <div>
+            <h2>قائمة الأدوية</h2>
+            <p>اضغط على أي دواء لعرض التفاصيل والصور و QR Code التسليم</p>
+          </div>
+
+          <button type="button" class="btn btn-secondary" onclick="loadMedicines()">
+            تحديث البيانات
+          </button>
+        </div>
+
+        <div class="medicine-area">
+          <div class="alert error" id="errorBox"></div>
+          <div class="alert success" id="successBox"></div>
+
+          <div class="empty-box" id="emptyBox">
+            لا توجد أدوية غير مستخدمة حاليا.
+          </div>
+
+          <div class="medicine-list" id="medicineList"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="imageModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">صور الدواء</h3>
+        <button class="close-btn" onclick="closeImageModal()">×</button>
+      </div>
+
+      <div class="image-viewer-main">
+        <img id="mainImage" src="" alt="صورة الدواء">
+      </div>
+
+      <div class="viewer-thumbs" id="viewerThumbs"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="qrModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">QR Code تسليم الدواء</h3>
+        <button class="close-btn" onclick="closeQrModal()">×</button>
+      </div>
+
+      <div class="qr-box">
+        <div class="qr-card">
+          <div id="qrcode"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">تأكيد مسح الدواء</h3>
+        <button class="close-btn" onclick="closeDeleteModal()">×</button>
+      </div>
+
+      <p class="confirm-text">
+        هل أنت متأكد أنك تريد مسح هذا الدواء؟
+        <span class="confirm-name" id="deleteMedicineName">---</span>
+      </p>
+
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-danger" onclick="confirmDeleteMedicine()">
+          نعم، مسح الدواء
+        </button>
+
+        <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">
+          إلغاء
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://r2nhhj3jzg.execute-api.us-east-1.amazonaws.com/prod/unused-medication-list";
+
+    
+
+    let medicines = [];
+    let currentQrMedicineId = "";
+    let selectedDeleteMedicine = null;
+
+    const loadingOverlay = document.getElementById("loadingOverlay");
+    const loadingText = document.getElementById("loadingText");
+    const errorBox = document.getElementById("errorBox");
+    const successBox = document.getElementById("successBox");
+    const emptyBox = document.getElementById("emptyBox");
+    const medicineList = document.getElementById("medicineList");
+    const sideMedicineCount = document.getElementById("sideMedicineCount");
+    const sideLastUpdate = document.getElementById("sideLastUpdate");
+    const sessionStatus = document.getElementById("sessionStatus");
+
+    document.addEventListener("DOMContentLoaded", function () {
+      loadMedicines();
+    });
+
+    async function loadMedicines() {
+      const userId = localStorage.getItem("userId") || "";
+
+      if (!userId) {
+        sessionStatus.textContent = "لا يوجد userId";
+        showError("لم يتم العثور على userId في localStorage");
+        return;
+      }
+
+      setLoading(true, "جاري تحميل الأدوية...");
+      clearAlerts();
+      emptyBox.classList.remove("show");
+      medicineList.innerHTML = "";
+
+      try {
+        const data = await callApi({
+          action: "fetch",
+          userId: userId
+        });
+
+        if (!data.ok) {
+          throw new Error(data.message || "حدث خطأ أثناء تحميل البيانات");
+        }
+
+        medicines = Array.isArray(data.medicines) ? data.medicines : [];
+
+        sideMedicineCount.textContent = medicines.length;
+        sideLastUpdate.textContent = new Date().toLocaleString("ar-EG");
+
+        if (medicines.length === 0) {
+          emptyBox.classList.add("show");
+          return;
+        }
+
+        renderMedicines(medicines);
+
+      } catch (error) {
+        showError(error.message || "حدث خطأ أثناء تحميل البيانات");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    async function callApi(payload) {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      let rawData = null;
+
+      try {
+        rawData = await response.json();
+      } catch (error) {
+        throw new Error("الرد من السيرفر غير صحيح");
+      }
+
+      const data = normalizeApiResponse(rawData);
+
+      if (!response.ok && !data.ok) {
+        throw new Error(data.message || "حدث خطأ في الاتصال بالسيرفر");
+      }
+
+      return data;
+    }
+
+    function normalizeApiResponse(rawData) {
+      if (!rawData) {
+        return {};
+      }
+
+      if (rawData.body && typeof rawData.body === "string") {
+        try {
+          return JSON.parse(rawData.body);
+        } catch (e) {
+          return rawData;
+        }
+      }
+
+      if (rawData.body && typeof rawData.body === "object") {
+        return rawData.body;
+      }
+
+      return rawData;
+    }
+
+    function renderMedicines(items) {
+      medicineList.innerHTML = "";
+
+      items.forEach((medicine) => {
+        const card = document.createElement("div");
+        card.className = "medicine-card";
+        card.dataset.medicineId = medicine.medicineId || "";
+
+        const medicineName = medicine.medicineName || "دواء بدون اسم";
+        const uploadDate = medicine.uploadDateTime || medicine.uploadDate || medicine.createdAt || "تاريخ غير متاح";
+        const images = Array.isArray(medicine.images) ? medicine.images : [];
+
+        card.innerHTML = `
+          <button class="medicine-row" type="button">
+            <div class="medicine-main">
+              <h3 class="medicine-title">${escapeHtml(medicineName)}</h3>
+              <div class="medicine-date">تاريخ الرفع: ${escapeHtml(uploadDate)}</div>
+            </div>
+
+            <div class="row-side">
+              ${renderMiniImages(images)}
+              <div class="arrow">⌄</div>
+            </div>
+          </button>
+
+          <div class="medicine-details">
+            ${renderDetails(medicine)}
+          </div>
+        `;
+
+        const row = card.querySelector(".medicine-row");
+        row.addEventListener("click", function () {
+          card.classList.toggle("open");
+        });
+
+        medicineList.appendChild(card);
+      });
+    }
+
+    function renderMiniImages(images) {
+      if (!images || images.length === 0) {
+        return `<div class="mini-images empty">💊</div>`;
+      }
+
+      const visibleImages = images.slice(0, 4);
+      const encoded = encodeURIComponent(JSON.stringify(images));
+
+      return `
+        <div class="mini-images" onclick="event.stopPropagation(); openImageModalByImages('${encoded}', 0)">
+          ${visibleImages.map(img => `
+            <img src="${escapeAttribute(img.imageUrl || "")}" alt="medicine image">
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderDetails(medicine) {
+      const infoArabic = medicine.medicineInfoArabic || {};
+      const infoEnglish = medicine.medicineInfo || {};
+      const images = Array.isArray(medicine.images) ? medicine.images : [];
+      const strips = Array.isArray(medicine.strips) ? medicine.strips : [];
+      const medicineId = medicine.medicineId || "";
+      const medicineName = medicine.medicineName || "دواء بدون اسم";
+
+      return `
+        <div class="details-grid">
+          <div class="detail-item">
+            <div class="detail-label">اسم الدواء</div>
+            <div class="detail-value">${escapeHtml(medicineName)}</div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-label">تاريخ الانتهاء</div>
+            <div class="detail-value">${escapeHtml(infoArabic["تاريخ الانتهاء"] || infoEnglish["Expiration date"] || "-")}</div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-label">تاريخ الإنتاج</div>
+            <div class="detail-value">${escapeHtml(infoArabic["تاريخ الإنتاج"] || infoEnglish["Production date"] || "-")}</div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-label">الشكل الدوائي</div>
+            <div class="detail-value">${escapeHtml(infoArabic["الشكل الدوائي"] || infoEnglish["Medication physical form"] || "-")}</div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-label">المحافظة</div>
+            <div class="detail-value">${escapeHtml(medicine.governorate || "-")}</div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-label">المدينة</div>
+            <div class="detail-value">${escapeHtml(medicine.city || "-")}</div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-label">صاحب الدواء</div>
+            <div class="detail-value">${escapeHtml(medicine.username || "-")}</div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-label">رقم الهاتف</div>
+            <div class="detail-value">${escapeHtml(medicine.phone || "-")}</div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-label">عدد الشرائط</div>
+            <div class="detail-value">${escapeHtml(String(medicine.stripsCount || 0))}</div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-label">إجمالي الأقراص المتاحة</div>
+            <div class="detail-value">${escapeHtml(String(medicine.totalTablets || 0))}</div>
+          </div>
+        </div>
+
+        <div class="section-title">صور الدواء</div>
+        ${renderThumbs(images)}
+
+        <div class="section-title">تفاصيل الشرائط</div>
+        ${renderStrips(strips)}
+
+        <div class="medicine-actions">
+          <button class="btn btn-primary" type="button" onclick="event.stopPropagation(); openQrModal('${escapeAttribute(medicineId)}')">
+            تسليم الدواء
+          </button>
+
+          <button class="btn btn-danger" type="button" onclick="event.stopPropagation(); openDeleteModal('${escapeAttribute(medicineId)}', '${escapeAttribute(medicineName)}')">
+            مسح الدواء
+          </button>
+        </div>
+      `;
+    }
+
+    function renderThumbs(images) {
+      if (!images || images.length === 0) {
+        return `<div class="detail-item">لا توجد صور لهذا الدواء</div>`;
+      }
+
+      const encoded = encodeURIComponent(JSON.stringify(images));
+
+      return `
+        <div class="thumb-box">
+          ${images.map((img, index) => `
+            <div class="thumb" onclick="openImageModalByImages('${encoded}', ${index})">
+              <img src="${escapeAttribute(img.imageUrl || "")}" alt="medicine image">
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderStrips(strips) {
+      if (!strips || strips.length === 0) {
+        return `<div class="detail-item">لا توجد بيانات شرائط</div>`;
+      }
+
+      return `
+        <div class="strips-list">
+          ${strips.map(strip => `
+            <div class="strip-row">
+              <span>الشريط رقم ${escapeHtml(String(strip.stripNumber || "-"))}</span>
+              <strong>${escapeHtml(String(strip.tabletsCount || 0))} قرص</strong>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function openImageModalByImages(encodedImages, startIndex = 0) {
+      let images = [];
+
+      try {
+        images = JSON.parse(decodeURIComponent(encodedImages));
+      } catch (e) {
+        images = [];
+      }
+
+      if (!images || images.length === 0) {
+        return;
+      }
+
+      const modal = document.getElementById("imageModal");
+      const mainImage = document.getElementById("mainImage");
+      const viewerThumbs = document.getElementById("viewerThumbs");
+
+      function setActiveImage(index) {
+        const selected = images[index];
+
+        if (!selected) {
+          return;
+        }
+
+        mainImage.src = selected.imageUrl || "";
+
+        Array.from(viewerThumbs.children).forEach((child, i) => {
+          child.classList.toggle("active", i === index);
+        });
+      }
+
+      viewerThumbs.innerHTML = images.map((img, index) => `
+        <div class="viewer-thumb ${index === startIndex ? "active" : ""}" data-index="${index}">
+          <img src="${escapeAttribute(img.imageUrl || "")}" alt="medicine image">
+        </div>
+      `).join("");
+
+      Array.from(viewerThumbs.children).forEach(child => {
+        child.addEventListener("click", function () {
+          const index = Number(this.dataset.index);
+          setActiveImage(index);
+        });
+      });
+
+      setActiveImage(startIndex);
+      modal.classList.add("show");
+    }
+
+    function closeImageModal() {
+      document.getElementById("imageModal").classList.remove("show");
+      document.getElementById("mainImage").src = "";
+      document.getElementById("viewerThumbs").innerHTML = "";
+    }
+
+ function openQrModal(medicineId) {
+  currentQrMedicineId = medicineId;
+
+  const modal = document.getElementById("qrModal");
+  const qrContainer = document.getElementById("qrcode");
+
+  const userId = localStorage.getItem("userId") || "";
+
+  qrContainer.innerHTML = "";
+
+  const qrText = `userId:${userId}\nmedicineId:${medicineId}`;
+
+  const screenWidth = window.innerWidth || document.documentElement.clientWidth;
+  const qrSize = screenWidth <= 380
+    ? Math.min(Math.floor(screenWidth * 0.70), 230)
+    : screenWidth <= 620
+      ? Math.min(Math.floor(screenWidth * 0.74), 250)
+      : 240;
+
+  qrContainer.style.width = qrSize + "px";
+  qrContainer.style.height = qrSize + "px";
+
+  new QRCode(qrContainer, {
+    text: qrText,
+    width: qrSize,
+    height: qrSize,
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  modal.classList.add("show");
+}
+
+    function closeQrModal() {
+      document.getElementById("qrModal").classList.remove("show");
+      document.getElementById("qrcode").innerHTML = "";
+      currentQrMedicineId = "";
+    }
+
+    function openDeleteModal(medicineId, medicineName) {
+      selectedDeleteMedicine = {
+        medicineId: medicineId,
+        medicineName: medicineName
+      };
+
+      document.getElementById("deleteMedicineName").textContent = medicineName || medicineId;
+      document.getElementById("deleteModal").classList.add("show");
+    }
+
+    function closeDeleteModal() {
+      document.getElementById("deleteModal").classList.remove("show");
+      document.getElementById("deleteMedicineName").textContent = "---";
+      selectedDeleteMedicine = null;
+    }
+
+    async function confirmDeleteMedicine() {
+      if (!selectedDeleteMedicine || !selectedDeleteMedicine.medicineId) {
+        showError("لم يتم تحديد الدواء المطلوب مسحه");
+        closeDeleteModal();
+        return;
+      }
+
+      const userId = localStorage.getItem("userId") || "";
+
+      if (!userId) {
+        showError("لم يتم العثور على userId");
+        closeDeleteModal();
+        return;
+      }
+
+      const medicineId = selectedDeleteMedicine.medicineId;
+
+      closeDeleteModal();
+      setLoading(true, "جاري مسح الدواء والصور...");
+
+      try {
+        const data = await callApi({
+          action: "delete",
+          userId: userId,
+          medicineId: medicineId
+        });
+
+        if (!data.ok) {
+          throw new Error(data.message || "فشل مسح الدواء");
+        }
+
+        showSuccess("تم مسح الدواء والصور بنجاح");
+
+        medicines = medicines.filter(item => item.medicineId !== medicineId);
+        renderMedicines(medicines);
+
+        sideMedicineCount.textContent = medicines.length;
+        sideLastUpdate.textContent = new Date().toLocaleString("ar-EG");
+
+        if (medicines.length === 0) {
+          medicineList.innerHTML = "";
+          emptyBox.classList.add("show");
+        }
+
+      } catch (error) {
+        showError(error.message || "حدث خطأ أثناء مسح الدواء");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function setLoading(isLoading, text = "جاري التحميل...") {
+      loadingText.textContent = text;
+      loadingOverlay.classList.toggle("show", isLoading);
+    }
+
+    function clearAlerts() {
+      errorBox.className = "alert error";
+      errorBox.textContent = "";
+
+      successBox.className = "alert success";
+      successBox.textContent = "";
+    }
+
+    function showError(message) {
+      successBox.className = "alert success";
+      successBox.textContent = "";
+
+      errorBox.className = "alert error show";
+      errorBox.textContent = message;
+    }
+
+    function showSuccess(message) {
+      errorBox.className = "alert error";
+      errorBox.textContent = "";
+
+      successBox.className = "alert success show";
+      successBox.textContent = message;
+
+      clearTimeout(showSuccess.timer);
+      showSuccess.timer = setTimeout(() => {
+        successBox.className = "alert success";
+        successBox.textContent = "";
+      }, 3500);
+    }
+
+    document.getElementById("imageModal").addEventListener("click", function (e) {
+      if (e.target === this) {
+        closeImageModal();
+      }
+    });
+
+    document.getElementById("qrModal").addEventListener("click", function (e) {
+      if (e.target === this) {
+        closeQrModal();
+      }
+    });
+
+    document.getElementById("deleteModal").addEventListener("click", function (e) {
+      if (e.target === this) {
+        closeDeleteModal();
+      }
+    });
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function escapeAttribute(value) {
+      return escapeHtml(value);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صيداليه فريند | الملف الشخصي</title>
+
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --bg: #f3f8f7;
+      --card: #ffffff;
+      --text: #102a2a;
+      --muted: #64748b;
+      --border: #dbe7e5;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --warning: #f59e0b;
+      --shadow: 0 18px 45px rgba(15, 118, 110, 0.14);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(20, 184, 166, 0.18), transparent 32%),
+        linear-gradient(135deg, #eefaf8 0%, #f7fbfb 48%, #eef7ff 100%);
+      color: var(--text);
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 18px 50px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #0f766e, #14b8a6);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      font-weight: 900;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 25px;
+      line-height: 1.2;
+    }
+
+    .brand-title p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 15px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--muted);
+      font-size: 14px;
+      backdrop-filter: blur(10px);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 5px rgba(22, 163, 74, 0.12);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(219, 231, 229, 0.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      overflow: hidden;
+    }
+
+    .profile-card {
+      padding: 28px;
+      text-align: center;
+      position: sticky;
+      top: 18px;
+    }
+
+    .avatar-wrap {
+      width: 156px;
+      height: 156px;
+      margin: 0 auto 18px;
+      position: relative;
+    }
+
+    .avatar {
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid white;
+      box-shadow: 0 16px 34px rgba(15, 118, 110, 0.2);
+      background: linear-gradient(135deg, #d9fffa, #ecfeff);
+    }
+
+    .avatar-placeholder {
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      border: 6px solid white;
+      box-shadow: 0 16px 34px rgba(15, 118, 110, 0.2);
+      background: linear-gradient(135deg, #0f766e, #14b8a6);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 54px;
+      font-weight: 900;
+    }
+
+    .avatar,
+    .avatar-placeholder {
+      cursor: pointer;
+    }
+
+    .upload-btn {
+      position: absolute;
+      left: 5px;
+      bottom: 7px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+      font-size: 19px;
+      box-shadow: 0 10px 20px rgba(15, 118, 110, 0.25);
+      transition: 0.2s ease;
+    }
+
+    .upload-btn:hover {
+      transform: translateY(-2px);
+      background: var(--primary-dark);
+    }
+
+    .hidden-input {
+      display: none;
+    }
+
+    .profile-name-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      direction: ltr;
+    }
+
+    .profile-name {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 800;
+      direction: auto;
+    }
+
+    .verified-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: #1877f2;
+      color: white;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 10px rgba(24, 119, 242, 0.28);
+      transform: translateY(1px);
+    }
+
+    .verified-badge.show {
+      display: inline-flex;
+    }
+
+    .profile-email {
+      margin: 7px 0 18px;
+      color: var(--muted);
+      direction: ltr;
+      word-break: break-all;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .mini-stat {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: right;
+      background: #fbffff;
+    }
+
+    .mini-stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 16px;
+      word-break: break-word;
+    }
+
+    .content-card {
+      padding: 0;
+    }
+
+    .card-header {
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .card-header p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .form {
+      padding: 28px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 14px;
+      color: #164e4a;
+    }
+
+    input,
+    select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 15px;
+      font-size: 15px;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+      transition: 0.2s ease;
+      font-family: inherit;
+    }
+
+    select {
+      cursor: pointer;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 5px rgba(15, 118, 110, 0.1);
+    }
+
+    input[readonly],
+    input:disabled,
+    select:disabled {
+      background: #f4f7f7;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+
+    .locked-note {
+      display: inline-flex;
+      width: fit-content;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #fff7ed;
+      color: #c2410c;
+      font-size: 12px;
+      border: 1px solid #fed7aa;
+    }
+
+    .actions {
+      margin-top: 26px;
+      display: none;
+      justify-content: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .actions.show {
+      display: flex;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 16px;
+      padding: 13px 22px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 15px;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      color: white;
+      box-shadow: 0 14px 26px rgba(15, 118, 110, 0.24);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 32px rgba(15, 118, 110, 0.3);
+    }
+
+    .btn-secondary {
+      background: #ecfeff;
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+    }
+
+    .btn-secondary:hover {
+      background: #ccfbf1;
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .alert {
+      margin: 0 28px 22px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      display: none;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert.success {
+      background: #ecfdf5;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+    }
+
+    .alert.error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .alert.info {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+    }
+
+    .photo-sheet-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.35);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 18px;
+    }
+
+    .photo-sheet-overlay.show {
+      display: flex;
+    }
+
+    .photo-sheet {
+      width: 100%;
+      max-width: 360px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+      text-align: right;
+    }
+
+    .photo-sheet h3 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+
+    .photo-sheet p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .photo-sheet-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .photo-option-btn {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #fbffff;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .photo-option-btn:hover {
+      border-color: #99f6e4;
+      background: #ecfeff;
+    }
+
+    .photo-cancel-btn {
+      margin-top: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      background: #f1f5f9;
+      padding: 13px 16px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+
+    .camera-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1001;
+      padding: 18px;
+    }
+
+    .camera-modal-overlay.show {
+      display: flex;
+    }
+
+    .camera-modal {
+      width: 100%;
+      max-width: 430px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+      text-align: right;
+    }
+
+    .camera-modal h3 {
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+
+    .camera-preview-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+    }
+
+    .camera-preview-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+
+    .camera-actions {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .camera-actions .btn {
+      width: 100%;
+    }
+
+
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(240, 253, 250, 0.72);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .loading-overlay.show {
+      display: flex;
+    }
+
+    .loader-box {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 30px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 4px solid #ccfbf1;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-card {
+        position: static;
+      }
+    }
+    .home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0f766e, #14b8a6);
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 10px 22px rgba(15, 118, 110, 0.22);
+  transition: 0.25s ease;
+}
+
+.home-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(15, 118, 110, 0.3);
+}
+.brand-logo {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow:
+    0 8px 20px rgba(15, 118, 110, 0.18),
+    0 2px 6px rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+.brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+    @media (max-width: 620px) {
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .status-pill {
+        justify-content: center;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="photo-sheet-overlay" id="photoSheetOverlay" onclick="handlePhotoSheetBackdrop(event)">
+    <div class="photo-sheet">
+      <h3>تغيير صورة الحساب</h3>
+      <p>اختار طريقة رفع الصورة</p>
+      <div class="photo-sheet-actions">
+        <button type="button" class="photo-option-btn" onclick="takePhoto()">
+          <span>التقاط صورة</span>
+          <span>📷</span>
+        </button>
+        <button type="button" class="photo-option-btn" onclick="selectPhoto()">
+          <span>اختيار صورة</span>
+          <span>🖼️</span>
+        </button>
+      </div>
+      <button type="button" class="photo-cancel-btn" onclick="closePhotoSheet()">إلغاء</button>
+    </div>
+  </div>
+
+  <div class="camera-modal-overlay" id="cameraModalOverlay">
+    <div class="camera-modal">
+      <h3>التقاط صورة</h3>
+      <div class="camera-preview-box">
+        <video id="cameraVideo" autoplay playsinline muted></video>
+      </div>
+      <canvas id="cameraCanvas" class="hidden-input"></canvas>
+      <div class="camera-actions">
+        <button type="button" class="btn btn-primary" onclick="confirmCameraPhoto()">تأكيد</button>
+        <button type="button" class="btn btn-secondary" onclick="cancelCameraPhoto()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loader-box">
+      <div class="spinner"></div>
+      <span id="loadingText">جاري التحميل...</span>
+    </div>
+  </div>
+
+  <main class="page">
+    <header class="topbar">
+      
+      <div class="brand">
+        <div class="brand-logo">
+  <img src="imegs/logo.png" alt="Logo">
+</div>
+        <div class="brand-title">
+          <h1>صيداليه فريند</h1>
+          <p>Saydaleya Friend | الملف الشخصي</p>
+        </div>
+      </div>
+ 
+      <div class="status-pill">
+         <a href="home.html" class="home-btn">
+  🏠 الرئيسية
+</a>
+        <span class="status-dot"></span>
+        <span id="sessionStatus">متصل بالحساب</span>
+      </div>
+    </header>
+
+    <section class="layout">
+      <aside class="card profile-card">
+        <div class="avatar-wrap">
+          <img id="avatarImage" class="avatar" src="" alt="Profile Picture" style="display:none;" onclick="openPhotoSheet()" />
+          <div id="avatarPlaceholder" class="avatar-placeholder" onclick="openPhotoSheet()">SF</div>
+
+          <button type="button" class="upload-btn" onclick="openPhotoSheet()">
+            📷
+          </button>
+
+          <input
+            id="profileImageInput"
+            class="hidden-input"
+            type="file"
+            accept="image/png,image/jpeg,image/jpg,image/webp"
+          />
+
+          <input
+            id="profileCameraInput"
+            class="hidden-input"
+            type="file"
+            accept="image/*"
+            capture="environment"
+          />
+        </div>
+
+        <div class="profile-name-row">
+          <h2 class="profile-name" id="sideName">---</h2>
+          <span class="verified-badge" id="verifiedBadge" title="حساب موثق">✓</span>
+        </div>
+        <p class="profile-email" id="sideEmail">---</p>
+
+        <div class="mini-stats">
+          <div class="mini-stat">
+            <span>رقم الهاتف</span>
+            <strong id="sidePhone">---</strong>
+          </div>
+
+
+          <div class="mini-stat">
+            <span>الأدوية غير المستخدمة</span>
+            <strong id="sideMedicineUnused">---</strong>
+          </div>
+
+          <div class="mini-stat">
+            <span>الموقع</span>
+            <strong id="sideLocation">---</strong>
+          </div>
+        </div>
+      </aside>
+
+      <section class="card content-card">
+        <div class="card-header">
+          <div>
+            <h2>بيانات الحساب</h2>
+            <p>يمكن تعديل بيانات التواصل والموقع فقط</p>
+          </div>
+
+          <button type="button" class="btn btn-secondary" onclick="fetchProfile()">
+            تحديث البيانات
+          </button>
+        </div>
+
+        <div class="alert" id="alertBox"></div>
+
+        <form class="form" id="profileForm">
+          <div class="grid">
+            <div class="field">
+              <label for="name">الاسم</label>
+              <input id="name" type="text" placeholder="اكتب الاسم" />
+            </div>
+
+            <div class="field">
+              <label for="phone_number">رقم الهاتف</label>
+              <input id="phone_number" type="tel" placeholder="اكتب رقم الهاتف" />
+            </div>
+
+            <div class="field">
+              <label for="email">البريد الإلكتروني</label>
+              <input id="email" type="email" placeholder="example@email.com" dir="ltr" />
+            </div>
+
+            <div class="field">
+              <label for="governorate">المحافظة</label>
+              <select id="governorate">
+                <option value="">اختر المحافظة</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="city">المدينة</label>
+              <select id="city" disabled>
+                <option value="">اختر المدينة</option>
+              </select>
+            </div>
+
+
+            <div class="field full">
+              <label for="medicineUnused">الأدوية غير المستخدمة</label>
+              <input id="medicineUnused" type="text" readonly />
+            </div>
+          </div>
+
+          <div class="actions" id="formActions">
+            <button type="submit" class="btn btn-primary" id="saveBtn">
+              حفظ التعديلات
+            </button>
+
+            <button type="button" class="btn btn-secondary" onclick="resetFormFromLoadedData()">
+              إلغاء التغييرات
+            </button>
+          </div>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const API_URL = "https://r2nhhj3jzg.execute-api.us-east-1.amazonaws.com/prod/profile";
+    const EGYPT_GOVERNORATES = {
+      "القاهرة": [
+        "القاهرة", "مدينة نصر", "مصر الجديدة", "المعادي", "حلوان", "شبرا", "الزيتون",
+        "عين شمس", "المطرية", "المرج", "السلام", "النزهة", "التجمع الأول",
+        "التجمع الثالث", "التجمع الخامس", "القاهرة الجديدة", "مدينتي", "الشروق",
+        "بدر", "15 مايو", "البساتين", "دار السلام", "السيدة زينب", "وسط البلد",
+        "الزمالك", "المقطم", "منشأة ناصر"
+      ],
+      "الجيزة": [
+        "الجيزة", "الدقي", "العجوزة", "المهندسين", "الهرم", "فيصل", "بولاق الدكرور",
+        "إمبابة", "العمرانية", "الوراق", "أوسيم", "كرداسة", "أبو النمرس",
+        "الحوامدية", "البدرشين", "العياط", "الصف", "أطفيح", "منشأة القناطر",
+        "6 أكتوبر", "الشيخ زايد", "حدائق أكتوبر", "أكتوبر الجديدة"
+      ],
+      "الإسكندرية": [
+        "الإسكندرية", "المنتزه", "سيدي بشر", "العصافرة", "ميامي", "سان ستيفانو",
+        "سيدي جابر", "سموحة", "محرم بك", "كرموز", "العجمي", "العامرية",
+        "برج العرب", "أبو قير", "الرمل", "الجمرك", "اللبان", "الدخيلة"
+      ],
+      "الدقهلية": [
+        "المنصورة", "طلخا", "ميت غمر", "دكرنس", "أجا", "منية النصر", "السنبلاوين",
+        "الكردي", "بني عبيد", "المنزلة", "تمي الأمديد", "الجمالية", "شربين",
+        "المطرية", "بلقاس", "نبروه", "محلة دمنة", "ميت سلسيل"
+      ],
+      "البحر الأحمر": [
+        "الغردقة", "رأس غارب", "سفاجا", "القصير", "مرسى علم", "الشلاتين", "حلايب"
+      ],
+      "البحيرة": [
+        "دمنهور", "كفر الدوار", "رشيد", "إدكو", "أبو المطامير", "أبو حمص",
+        "الدلنجات", "المحمودية", "الرحمانية", "إيتاي البارود", "حوش عيسى",
+        "شبراخيت", "كوم حمادة", "بدر", "وادي النطرون", "النوبارية الجديدة"
+      ],
+      "الفيوم": [
+        "الفيوم", "سنورس", "طامية", "إطسا", "إبشواي", "يوسف الصديق", "الفيوم الجديدة"
+      ],
+      "الغربية": [
+        "طنطا", "المحلة الكبرى", "كفر الزيات", "زفتى", "السنطة", "قطور",
+        "بسيون", "سمنود"
+      ],
+      "الإسماعيلية": [
+        "الإسماعيلية", "فايد", "القنطرة شرق", "القنطرة غرب", "التل الكبير",
+        "أبو صوير", "القصاصين الجديدة"
+      ],
+      "المنوفية": [
+        "شبين الكوم", "مدينة السادات", "منوف", "سرس الليان", "أشمون", "الباجور",
+        "قويسنا", "بركة السبع", "تلا", "الشهداء"
+      ],
+      "المنيا": [
+        "المنيا", "المنيا الجديدة", "العدوة", "مغاغة", "بني مزار", "مطاي",
+        "سمالوط", "أبو قرقاص", "ملوي", "دير مواس"
+      ],
+      "القليوبية": [
+        "بنها", "قليوب", "شبرا الخيمة", "القناطر الخيرية", "الخانكة", "كفر شكر",
+        "طوخ", "قها", "العبور", "الخصوص", "شبين القناطر"
+      ],
+      "الوادي الجديد": [
+        "الخارجة", "الداخلة", "الفرافرة", "بلاط", "باريس"
+      ],
+      "السويس": [
+        "السويس", "الأربعين", "عتاقة", "الجناين", "فيصل"
+      ],
+      "أسوان": [
+        "أسوان", "أسوان الجديدة", "دراو", "كوم أمبو", "نصر النوبة", "كلابشة", "إدفو", "الرديسية", "البصيلية", "السباعية"
+      ],
+      "أسيوط": [
+        "أسيوط", "أسيوط الجديدة", "ديروط", "القوصية", "منفلوط", "أبنوب",
+        "أبو تيج", "الغنايم", "ساحل سليم", "البداري", "صدفا", "الفتح"
+      ],
+      "بني سويف": [
+        "بني سويف", "بني سويف الجديدة", "الواسطى", "ناصر", "إهناسيا",
+        "ببا", "سمسطا", "الفشن"
+      ],
+      "بورسعيد": [
+        "بورسعيد", "بورفؤاد", "حي الشرق", "حي العرب", "حي المناخ", "حي الضواحي",
+        "حي الزهور", "حي الجنوب"
+      ],
+      "دمياط": [
+        "دمياط", "دمياط الجديدة", "رأس البر", "فارسكور", "كفر سعد", "كفر البطيخ",
+        "الزرقا", "السرو", "الروضة", "ميت أبو غالب"
+      ],
+      "الشرقية": [
+        "الزقازيق", "العاشر من رمضان", "منيا القمح", "بلبيس", "مشتول السوق",
+        "القنايات", "أبو حماد", "القرين", "ههيا", "أبو كبير", "فاقوس",
+        "الحسينية", "صان الحجر", "الإبراهيمية", "ديرب نجم", "كفر صقر",
+        "أولاد صقر"
+      ],
+      "جنوب سيناء": [
+        "الطور", "شرم الشيخ", "دهب", "نويبع", "طابا", "سانت كاترين", "أبو رديس", "أبو زنيمة", "رأس سدر"
+      ],
+      "كفر الشيخ": [
+        "كفر الشيخ", "دسوق", "فوه", "مطوبس", "بلطيم", "مصيف بلطيم",
+        "الحامول", "بيلا", "الرياض", "سيدي سالم", "قلين", "برج البرلس"
+      ],
+      "مطروح": [
+        "مرسى مطروح", "الحمام", "العلمين", "الضبعة", "النجيلة", "سيدي براني", "السلوم", "سيوة"
+      ],
+      "الأقصر": [
+        "الأقصر", "الأقصر الجديدة", "طيبة الجديدة", "الزينية", "البياضية", "القرنة", "أرمنت", "إسنا"
+      ],
+      "قنا": [
+        "قنا", "قنا الجديدة", "أبو تشت", "فرشوط", "نجع حمادي", "دشنا",
+        "الوقف", "قفط", "قوص", "نقادة"
+      ],
+      "شمال سيناء": [
+        "العريش", "الشيخ زويد", "رفح", "بئر العبد", "الحسنة", "نخل"
+      ],
+      "سوهاج": [
+        "سوهاج", "سوهاج الجديدة", "أخميم", "ساقلتة", "المراغة", "طهطا",
+        "طما", "جهينة", "المنشاة", "العسيرات", "جرجا", "البلينا", "دار السلام"
+      ]
+    };
+
+    const state = {
+      userId: "",
+      loadedData: {},
+      selectedImageBase64: "",
+      selectedImageFileName: "",
+      selectedImageContentType: ""
+    };
+
+    const fields = {
+      name: document.getElementById("name"),
+      phone_number: document.getElementById("phone_number"),
+      email: document.getElementById("email"),
+      governorate: document.getElementById("governorate"),
+      city: document.getElementById("city"),
+      medicineUnused: document.getElementById("medicineUnused")
+    };
+
+    const side = {
+      name: document.getElementById("sideName"),
+      email: document.getElementById("sideEmail"),
+      phone: document.getElementById("sidePhone"),
+      verifiedBadge: document.getElementById("verifiedBadge"),
+      medicineUnused: document.getElementById("sideMedicineUnused"),
+      location: document.getElementById("sideLocation")
+    };
+
+    const avatarImage = document.getElementById("avatarImage");
+    const avatarPlaceholder = document.getElementById("avatarPlaceholder");
+    const profileImageInput = document.getElementById("profileImageInput");
+    const profileCameraInput = document.getElementById("profileCameraInput");
+    const cameraModalOverlay = document.getElementById("cameraModalOverlay");
+    const cameraVideo = document.getElementById("cameraVideo");
+    const cameraCanvas = document.getElementById("cameraCanvas");
+    let cameraStream = null;
+    const photoSheetOverlay = document.getElementById("photoSheetOverlay");
+    const profileForm = document.getElementById("profileForm");
+    const saveBtn = document.getElementById("saveBtn");
+    const formActions = document.getElementById("formActions");
+    const loadingOverlay = document.getElementById("loadingOverlay");
+    const loadingText = document.getElementById("loadingText");
+    const alertBox = document.getElementById("alertBox");
+    const sessionStatus = document.getElementById("sessionStatus");
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initGovernorates();
+
+      state.userId = localStorage.getItem("userId") || "";
+
+      if (!state.userId) {
+        sessionStatus.textContent = "لا يوجد userId في localStorage";
+        showAlert("لم يتم العثور على userId في localStorage", "error");
+        return;
+      }
+
+      fetchProfile();
+    });
+
+    fields.governorate.addEventListener("change", function () {
+      populateCities(this.value, "");
+      updateActionsVisibility();
+    });
+
+    [fields.name, fields.phone_number, fields.email, fields.city].forEach((field) => {
+      field.addEventListener("input", updateActionsVisibility);
+      field.addEventListener("change", updateActionsVisibility);
+    });
+
+    profileImageInput.addEventListener("change", handleImageInputChange);
+    profileCameraInput.addEventListener("change", handleImageInputChange);
+
+    async function handleImageInputChange() {
+      const file = this.files && this.files[0];
+
+      if (!file) return;
+
+      if (!file.type.startsWith("image/")) {
+        showAlert("من فضلك اختر ملف صورة صحيح", "error");
+        this.value = "";
+        return;
+      }
+
+      const maxSizeMB = 4;
+
+      if (file.size > maxSizeMB * 1024 * 1024) {
+        showAlert(`حجم الصورة يجب ألا يزيد عن ${maxSizeMB} ميجا`, "error");
+        this.value = "";
+        return;
+      }
+
+      try {
+        const base64 = await fileToBase64(file);
+
+        state.selectedImageBase64 = base64;
+        state.selectedImageFileName = file.name;
+        state.selectedImageContentType = file.type || "image/jpeg";
+
+        setAvatar(base64);
+        closePhotoSheet();
+        updateActionsVisibility();
+        showAlert("تم اختيار الصورة. اضغط حفظ التعديلات لرفعها.", "info");
+      } catch (error) {
+        showAlert("تعذر قراءة الصورة", "error");
+      }
+    }
+
+    profileForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      await updateProfile();
+    });
+
+    async function fetchProfile() {
+      if (!state.userId) return;
+
+      setLoading(true, "جاري جلب بيانات الحساب...");
+
+      try {
+        const result = await callApi({
+          action: "fetch",
+          userId: state.userId
+        });
+
+        if (!result.ok) {
+          throw new Error(result.message || "فشل جلب البيانات");
+        }
+
+        state.loadedData = result.data || {};
+        state.selectedImageBase64 = "";
+        state.selectedImageFileName = "";
+        state.selectedImageContentType = "";
+
+        fillForm(state.loadedData);
+        updateSideCard(state.loadedData);
+        updateActionsVisibility();
+
+        if (state.loadedData.profile_picture_url) {
+          setAvatar(state.loadedData.profile_picture_url);
+        } else {
+          setAvatar("");
+        }
+
+      } catch (error) {
+        showAlert(error.message || "حدث خطأ أثناء جلب البيانات", "error");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    async function updateProfile() {
+      if (!state.userId) {
+        showAlert("لم يتم العثور على userId", "error");
+        return;
+      }
+
+      const updates = buildUpdates();
+
+      const payload = {
+        action: "update",
+        userId: state.userId,
+        updates: updates
+      };
+
+      if (state.selectedImageBase64) {
+        payload.profile_picture = state.selectedImageBase64;
+        payload.fileName = state.selectedImageFileName || "profile.jpg";
+        payload.contentType = state.selectedImageContentType || "image/jpeg";
+      }
+
+      if (Object.keys(updates).length === 0 && !state.selectedImageBase64) {
+        showAlert("لا يوجد تغييرات للحفظ", "info");
+        return;
+      }
+
+      setLoading(true, "جاري حفظ التعديلات...");
+      saveBtn.disabled = true;
+
+      try {
+        const result = await callApi(payload);
+
+        if (!result.ok) {
+          throw new Error(result.message || "فشل حفظ التعديلات");
+        }
+
+        state.loadedData = result.data || {};
+
+        state.selectedImageBase64 = "";
+        state.selectedImageFileName = "";
+        state.selectedImageContentType = "";
+        profileImageInput.value = "";
+        profileCameraInput.value = "";
+
+        fillForm(state.loadedData);
+        updateSideCard(state.loadedData);
+        updateActionsVisibility();
+
+        if (state.loadedData.profile_picture_url) {
+          setAvatar(state.loadedData.profile_picture_url);
+        }
+
+        showAlert("تم حفظ التعديلات بنجاح", "success");
+      } catch (error) {
+        showAlert(error.message || "حدث خطأ أثناء حفظ التعديلات", "error");
+      } finally {
+        setLoading(false);
+        saveBtn.disabled = false;
+      }
+    }
+
+    async function callApi(payload) {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      let result = null;
+
+      try {
+        result = await response.json();
+      } catch (error) {
+        throw new Error("الرد من السيرفر غير صحيح");
+      }
+
+      if (typeof result.body === "string") {
+        try {
+          result = JSON.parse(result.body);
+        } catch (error) {}
+      }
+
+      if (!response.ok && !result.ok) {
+        throw new Error(result.message || "حدث خطأ في الاتصال بالسيرفر");
+      }
+
+      return result;
+    }
+
+    function fillForm(data) {
+      const governorate = safe(data.governorate);
+      const city = safe(data.city);
+
+      fields.name.value = safe(data.name);
+      fields.phone_number.value = safe(data.phone_number);
+      fields.email.value = safe(data.email);
+
+      ensureGovernorateOption(governorate);
+      fields.governorate.value = governorate;
+      populateCities(governorate, city);
+
+      fields.medicineUnused.value = safe(data["medicine-unused"]);
+    }
+
+    function updateSideCard(data) {
+      side.name.textContent = safe(data.name) || "---";
+      side.email.textContent = safe(data.email) || "---";
+      side.phone.textContent = safe(data.phone_number) || "---";
+      side.verifiedBadge.classList.toggle("show", isVerified(data["Verified Status"]));
+      side.medicineUnused.textContent = safe(data["medicine-unused"]) || "---";
+
+      const governorate = safe(data.governorate);
+      const city = safe(data.city);
+
+      if (governorate && city) {
+        side.location.textContent = `${governorate} - ${city}`;
+      } else if (governorate) {
+        side.location.textContent = governorate;
+      } else if (city) {
+        side.location.textContent = city;
+      } else {
+        side.location.textContent = "---";
+      }
+
+      const firstLetter = getFirstLetter(data.name || data.email);
+      avatarPlaceholder.textContent = firstLetter || "SF";
+    }
+
+    function buildUpdates() {
+      const updates = {};
+
+      const allowedFields = [
+        "name",
+        "phone_number",
+        "email",
+        "governorate",
+        "city"
+      ];
+
+      allowedFields.forEach((key) => {
+        const newValue = fields[key].value.trim();
+        const oldValue = safe(state.loadedData[key]);
+
+        if (newValue !== oldValue) {
+          updates[key] = newValue;
+        }
+      });
+
+      return updates;
+    }
+
+    function resetFormFromLoadedData() {
+      fillForm(state.loadedData);
+      updateSideCard(state.loadedData);
+
+      state.selectedImageBase64 = "";
+      state.selectedImageFileName = "";
+      state.selectedImageContentType = "";
+      profileImageInput.value = "";
+      profileCameraInput.value = "";
+      updateActionsVisibility();
+
+      if (state.loadedData.profile_picture_url) {
+        setAvatar(state.loadedData.profile_picture_url);
+      } else {
+        setAvatar("");
+      }
+
+      showAlert("تم إلغاء التغييرات", "info");
+    }
+
+    function initGovernorates() {
+      fields.governorate.innerHTML = `<option value="">اختر المحافظة</option>`;
+
+      Object.keys(EGYPT_GOVERNORATES).forEach((governorate) => {
+        const option = document.createElement("option");
+        option.value = governorate;
+        option.textContent = governorate;
+        fields.governorate.appendChild(option);
+      });
+
+      populateCities("", "");
+    }
+
+    function populateCities(governorate, selectedCity = "") {
+      fields.city.innerHTML = `<option value="">اختر المدينة</option>`;
+
+      if (!governorate || !EGYPT_GOVERNORATES[governorate]) {
+        fields.city.disabled = true;
+
+        if (selectedCity) {
+          const option = document.createElement("option");
+          option.value = selectedCity;
+          option.textContent = selectedCity;
+          option.selected = true;
+          fields.city.appendChild(option);
+          fields.city.disabled = false;
+        }
+
+        return;
+      }
+
+      fields.city.disabled = false;
+
+      EGYPT_GOVERNORATES[governorate].forEach((city) => {
+        const option = document.createElement("option");
+        option.value = city;
+        option.textContent = city;
+
+        if (city === selectedCity) {
+          option.selected = true;
+        }
+
+        fields.city.appendChild(option);
+      });
+
+      if (selectedCity && !EGYPT_GOVERNORATES[governorate].includes(selectedCity)) {
+        const option = document.createElement("option");
+        option.value = selectedCity;
+        option.textContent = selectedCity;
+        option.selected = true;
+        fields.city.appendChild(option);
+      }
+    }
+
+    function ensureGovernorateOption(governorate) {
+      if (!governorate) return;
+
+      const exists = Array.from(fields.governorate.options).some((option) => {
+        return option.value === governorate;
+      });
+
+      if (!exists) {
+        const option = document.createElement("option");
+        option.value = governorate;
+        option.textContent = governorate;
+        fields.governorate.appendChild(option);
+      }
+    }
+
+    function openPhotoSheet() {
+      photoSheetOverlay.classList.add("show");
+    }
+
+    function closePhotoSheet() {
+      photoSheetOverlay.classList.remove("show");
+    }
+
+    function handlePhotoSheetBackdrop(event) {
+      if (event.target === photoSheetOverlay) {
+        closePhotoSheet();
+      }
+    }
+
+    async function takePhoto() {
+      closePhotoSheet();
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showAlert("الكاميرا غير مدعومة في هذا المتصفح", "error");
+        return;
+      }
+
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: "user",
+            width: { ideal: 900 },
+            height: { ideal: 900 }
+          },
+          audio: false
+        });
+
+        cameraVideo.srcObject = cameraStream;
+        cameraModalOverlay.classList.add("show");
+      } catch (error) {
+        showAlert("تعذر فتح الكاميرا. تأكد من السماح للمتصفح باستخدام الكاميرا.", "error");
+      }
+    }
+
+    function confirmCameraPhoto() {
+      if (!cameraVideo.videoWidth || !cameraVideo.videoHeight) {
+        showAlert("الكاميرا لم تجهز بعد، حاول مرة أخرى", "error");
+        return;
+      }
+
+      const size = Math.min(cameraVideo.videoWidth, cameraVideo.videoHeight);
+      const sx = (cameraVideo.videoWidth - size) / 2;
+      const sy = (cameraVideo.videoHeight - size) / 2;
+
+      cameraCanvas.width = 900;
+      cameraCanvas.height = 900;
+
+      const ctx = cameraCanvas.getContext("2d");
+      ctx.translate(cameraCanvas.width, 0);
+      ctx.scale(-1, 1);
+      ctx.drawImage(cameraVideo, sx, sy, size, size, 0, 0, cameraCanvas.width, cameraCanvas.height);
+
+      const base64 = cameraCanvas.toDataURL("image/jpeg", 0.9);
+
+      state.selectedImageBase64 = base64;
+      state.selectedImageFileName = `camera-photo-${Date.now()}.jpg`;
+      state.selectedImageContentType = "image/jpeg";
+
+      setAvatar(base64);
+      stopCamera();
+      cameraModalOverlay.classList.remove("show");
+      updateActionsVisibility();
+      showAlert("تم التقاط الصورة. اضغط حفظ التعديلات لرفعها.", "info");
+    }
+
+    function cancelCameraPhoto() {
+      stopCamera();
+      cameraModalOverlay.classList.remove("show");
+    }
+
+    function stopCamera() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach((track) => track.stop());
+        cameraStream = null;
+      }
+
+      cameraVideo.srcObject = null;
+    }
+
+    function selectPhoto() {
+      profileImageInput.value = "";
+      profileImageInput.click();
+    }
+
+    function updateActionsVisibility() {
+      const hasChanges = Object.keys(buildUpdates()).length > 0 || !!state.selectedImageBase64;
+      formActions.classList.toggle("show", hasChanges);
+    }
+
+    function isVerified(value) {
+      const text = safe(value).trim().toLowerCase();
+      return value === true || text === "true" || text === "1" || text === "yes" || text === "verified" || text === "موثق";
+    }
+
+    function setAvatar(src) {
+      if (src) {
+        avatarImage.src = src;
+        avatarImage.style.display = "block";
+        avatarPlaceholder.style.display = "none";
+      } else {
+        avatarImage.src = "";
+        avatarImage.style.display = "none";
+        avatarPlaceholder.style.display = "grid";
+      }
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function setLoading(isLoading, text = "جاري التحميل...") {
+      loadingText.textContent = text;
+      loadingOverlay.classList.toggle("show", isLoading);
+    }
+
+    function showAlert(message, type = "info") {
+      alertBox.className = `alert show ${type}`;
+      alertBox.textContent = message;
+
+      clearTimeout(showAlert.timer);
+
+      showAlert.timer = setTimeout(() => {
+        alertBox.className = "alert";
+        alertBox.textContent = "";
+      }, 4500);
+    }
+
+    function safe(value) {
+      if (value === null || value === undefined) return "";
+      return String(value);
+    }
+
+    function getFirstLetter(value) {
+      const text = safe(value).trim();
+
+      if (!text) return "SF";
+
+      const first = text[0];
+
+      if (/^[a-zA-Z]$/.test(first)) {
+        return first.toUpperCase();
+      }
+
+      return first;
+    }
+  </script>
+</body>
+</html>     

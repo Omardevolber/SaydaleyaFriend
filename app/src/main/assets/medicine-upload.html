@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>صيداليه فريند | رفع وفحص الدواء</title>
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --card: #ffffff;
+      --text: #102a2a;
+      --muted: #64748b;
+      --border: #dbe7e5;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --warning: #f59e0b;
+      --shadow: 0 18px 45px rgba(15, 118, 110, 0.14);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(20, 184, 166, 0.18), transparent 32%),
+        linear-gradient(135deg, #eefaf8 0%, #f7fbfb 48%, #eef7ff 100%);
+      color: var(--text);
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 18px 50px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow:
+        0 8px 20px rgba(15, 118, 110, 0.18),
+        0 2px 6px rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-title {
+      min-width: 0;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 25px;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-title p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0f766e, #14b8a6);
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 10px 22px rgba(15, 118, 110, 0.22);
+      transition: 0.25s ease;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .home-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(15, 118, 110, 0.3);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 15px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--muted);
+      font-size: 14px;
+      backdrop-filter: blur(10px);
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 5px rgba(22, 163, 74, 0.12);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(219, 231, 229, 0.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      overflow: hidden;
+    }
+
+    .side-card {
+      padding: 26px;
+      position: sticky;
+      top: 18px;
+      text-align: center;
+    }
+
+    .side-logo {
+      width: 138px;
+      height: 138px;
+      border-radius: 36px;
+      margin: 0 auto 18px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      box-shadow: 0 16px 34px rgba(15, 118, 110, 0.18);
+      border: 1px solid var(--border);
+    }
+
+    .side-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .side-card h2 {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 900;
+    }
+
+    .side-card p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .content-card {
+      padding: 0;
+    }
+
+    .card-header {
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .card-header p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #ecfeff;
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .form-area {
+      padding: 24px 28px 28px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-weight: 800;
+      font-size: 14px;
+      color: #164e4a;
+    }
+
+    input,
+    select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 15px;
+      font-size: 15px;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+      transition: 0.2s ease;
+      font-family: inherit;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 5px rgba(15, 118, 110, 0.1);
+    }
+
+    input[readonly],
+    input:disabled,
+    select:disabled {
+      background: #f4f7f7;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+
+    .strip-box {
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      background: #fbffff;
+      display: grid;
+      gap: 12px;
+    }
+
+    .strip-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .small-muted {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+      line-height: 1.7;
+    }
+
+    .upload-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .info-btn {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      padding: 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(15, 118, 110, 0.22);
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: 0.2s ease;
+    }
+
+    .info-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .upload-zone-wrapper {
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: #fbffff;
+      overflow: hidden;
+    }
+
+    .upload-zone {
+      min-height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 26px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      background:
+        radial-gradient(circle at top right, rgba(20, 184, 166, 0.14), transparent 35%),
+        linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+    }
+
+    .upload-zone:hover {
+      background:
+        radial-gradient(circle at top right, rgba(20, 184, 166, 0.2), transparent 35%),
+        linear-gradient(135deg, #ffffff 0%, #ecfeff 100%);
+    }
+
+    .upload-zone i {
+      width: 78px;
+      height: 78px;
+      border-radius: 24px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      color: #fff;
+      font-size: 31px;
+      box-shadow: 0 16px 34px rgba(15, 118, 110, 0.2);
+      margin-bottom: 14px;
+    }
+
+    .upload-zone strong {
+      font-size: 19px;
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .upload-zone span {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      max-width: 520px;
+    }
+
+    .instructions-panel {
+      display: none;
+      padding: 0 16px 16px;
+      animation: slideDown 0.2s ease;
+    }
+
+    .instructions-panel.show {
+      display: block;
+    }
+
+    .instructions-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .note-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .note {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+    }
+
+    .note i {
+      color: var(--primary);
+      margin-top: 3px;
+    }
+
+    .note div {
+      color: #475569;
+      font-size: 13px;
+      line-height: 1.7;
+      font-weight: 700;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .preview {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      aspect-ratio: 1 / 0.78;
+      box-shadow: 0 12px 26px rgba(15, 118, 110, 0.08);
+    }
+
+    .preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .remove-img {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 13px;
+      background: rgba(220, 38, 38, 0.96);
+      color: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      font-size: 15px;
+    }
+
+    .image-number {
+      position: absolute;
+      bottom: 9px;
+      right: 9px;
+      background: rgba(15, 23, 42, 0.76);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 16px;
+      padding: 13px 22px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 15px;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      color: white;
+      box-shadow: 0 14px 26px rgba(15, 118, 110, 0.24);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 32px rgba(15, 118, 110, 0.3);
+    }
+
+    .btn-primary:disabled,
+    .btn-secondary:disabled,
+    .picker-option:disabled,
+    .camera-action:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: #ecfeff;
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+    }
+
+    .btn-secondary:hover {
+      background: #ccfbf1;
+    }
+
+    .status-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 18px;
+      display: none;
+      line-height: 1.8;
+      font-weight: 800;
+      white-space: pre-wrap;
+      font-size: 14px;
+    }
+
+    .status-success {
+      display: block;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #bbf7d0;
+    }
+
+    .status-error {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .status-warning {
+      display: block;
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(240, 253, 250, 0.72);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 18px;
+    }
+
+    .loading-overlay.show {
+      display: flex;
+    }
+
+    .loader-box {
+      width: min(430px, 100%);
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      color: var(--primary-dark);
+    }
+
+    .spinner {
+      width: 58px;
+      height: 58px;
+      border: 6px solid #ccfbf1;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin: 0 auto 18px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .loader-box h3 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      color: var(--text);
+    }
+
+    .loader-box p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+      font-weight: 700;
+    }
+
+    .hidden-input {
+      position: fixed;
+      left: -9999px;
+      top: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .image-picker-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 1000;
+      padding: 14px;
+    }
+
+    .image-picker-overlay.show {
+      display: flex;
+    }
+
+    .image-picker-sheet {
+      width: min(620px, 100%);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: 0 24px 70px rgba(15, 23, 42, 0.22);
+      overflow: hidden;
+      animation: pickerUp 0.22s ease;
+      max-height: 94vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes pickerUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .picker-head {
+      padding: 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .picker-head h3 {
+      margin: 0;
+      font-size: 19px;
+      color: var(--text);
+    }
+
+    .picker-head p {
+      margin: 5px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-weight: 700;
+    }
+
+    .picker-close {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      border: none;
+      border-radius: 14px;
+      background: #f1f5f9;
+      color: #334155;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+
+    .picker-body {
+      padding: 16px 18px 18px;
+      overflow: auto;
+    }
+
+    .picker-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .picker-option {
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 12px;
+      background: #fbffff;
+      color: var(--primary-dark);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      gap: 8px;
+      font-weight: 900;
+      transition: 0.2s ease;
+      min-height: 104px;
+      font-size: 15px;
+    }
+
+    .picker-option i {
+      width: 48px;
+      height: 48px;
+      border-radius: 17px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      color: #fff;
+      font-size: 20px;
+      box-shadow: 0 12px 22px rgba(15, 118, 110, 0.18);
+    }
+
+    .picker-option:hover {
+      transform: translateY(-2px);
+      background: #ecfeff;
+    }
+
+    .picker-counter {
+      padding: 11px 13px;
+      border-radius: 16px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .camera-box {
+      display: none;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      background: #0f172a;
+      margin-bottom: 14px;
+    }
+
+    .camera-box.show {
+      display: block;
+    }
+
+    .camera-view-wrap {
+      position: relative;
+      background: #020617;
+      aspect-ratio: 3 / 4;
+      max-height: 58vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #cameraVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #020617;
+    }
+
+    .camera-hint {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      left: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.6;
+      backdrop-filter: blur(8px);
+    }
+
+    .camera-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 12px;
+      background: #ffffff;
+    }
+
+    .camera-action {
+      border: none;
+      border-radius: 16px;
+      padding: 13px 14px;
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+    }
+
+    .camera-action.capture {
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      color: #ffffff;
+      box-shadow: 0 12px 22px rgba(15, 118, 110, 0.2);
+    }
+
+    .camera-action.close {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+
+    .staged-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      max-height: 310px;
+      overflow: auto;
+      padding: 2px;
+    }
+
+    .staged-preview-empty {
+      border: 1px dashed #99f6e4;
+      background: #f8fffe;
+      color: var(--muted);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.7;
+      grid-column: 1 / -1;
+    }
+
+    .picker-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .side-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 620px) {
+      body {
+        background:
+          radial-gradient(circle at top right, rgba(20, 184, 166, 0.14), transparent 38%),
+          linear-gradient(135deg, #eefaf8 0%, #f7fbfb 48%, #eef7ff 100%);
+      }
+
+      .page {
+        padding: 14px 10px 26px;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .brand {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid rgba(219, 231, 229, 0.9);
+        border-radius: 22px;
+        padding: 12px;
+        box-shadow: 0 12px 30px rgba(15, 118, 110, 0.08);
+      }
+
+      .brand-logo {
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
+        border-radius: 15px;
+      }
+
+      .brand-title h1 {
+        font-size: 19px;
+      }
+
+      .brand-title p {
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      .top-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .home-btn,
+      .status-pill {
+        width: 100%;
+        justify-content: center;
+        min-height: 44px;
+        padding: 10px 8px;
+        font-size: 13px;
+        border-radius: 14px;
+      }
+
+      .layout {
+        gap: 14px;
+      }
+
+      .side-card {
+        padding: 18px;
+        border-radius: 24px;
+      }
+
+      .side-logo {
+        width: 104px;
+        height: 104px;
+        border-radius: 28px;
+        padding: 12px;
+        margin-bottom: 12px;
+      }
+
+      .side-card h2 {
+        font-size: 21px;
+      }
+
+      .side-card p {
+        font-size: 13px;
+        line-height: 1.7;
+        margin-top: 8px;
+      }
+
+      .card {
+        border-radius: 24px;
+      }
+
+      .card-header {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 18px;
+        gap: 12px;
+      }
+
+      .card-header h2 {
+        font-size: 20px;
+      }
+
+      .card-header p {
+        font-size: 13px;
+      }
+
+      .header-badge {
+        width: 100%;
+        justify-content: center;
+        border-radius: 14px;
+      }
+
+      .form-area {
+        padding: 16px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      input,
+      select {
+        min-height: 50px;
+        font-size: 16px;
+        border-radius: 15px;
+      }
+
+      .strip-box {
+        border-radius: 18px;
+        padding: 12px;
+      }
+
+      .strip-row {
+        grid-template-columns: 1fr;
+        padding: 12px;
+        border-radius: 16px;
+      }
+
+      .upload-zone {
+        min-height: 170px;
+        padding: 20px 14px;
+      }
+
+      .upload-zone i {
+        width: 62px;
+        height: 62px;
+        border-radius: 20px;
+        font-size: 24px;
+        margin-bottom: 12px;
+      }
+
+      .upload-zone strong {
+        font-size: 16px;
+      }
+
+      .upload-zone span {
+        font-size: 12.5px;
+        line-height: 1.7;
+      }
+
+      .instructions-panel {
+        padding: 0 12px 12px;
+      }
+
+      .note {
+        padding: 11px;
+        border-radius: 15px;
+      }
+
+      .note div {
+        font-size: 12.5px;
+      }
+
+      .preview-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .preview {
+        border-radius: 18px;
+        aspect-ratio: 1 / 0.72;
+      }
+
+      .actions {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        position: sticky;
+        bottom: 10px;
+        background: rgba(240, 253, 250, 0.82);
+        backdrop-filter: blur(10px);
+        padding: 10px;
+        border-radius: 20px;
+        border: 1px solid rgba(219, 231, 229, 0.9);
+        box-shadow: 0 14px 32px rgba(15, 118, 110, 0.14);
+        z-index: 20;
+      }
+
+      .btn {
+        width: 100%;
+        min-height: 50px;
+        font-size: 15px;
+      }
+
+      .status-box {
+        font-size: 13px;
+        border-radius: 16px;
+        padding: 14px;
+      }
+
+      .loader-box {
+        padding: 22px;
+        border-radius: 22px;
+      }
+
+      .loader-box h3 {
+        font-size: 20px;
+      }
+
+      .loader-box p {
+        font-size: 13px;
+      }
+
+      .spinner {
+        width: 52px;
+        height: 52px;
+      }
+
+      .image-picker-overlay {
+        padding: 10px;
+      }
+
+      .image-picker-sheet {
+        border-radius: 24px;
+        max-height: 96vh;
+      }
+
+      .picker-head {
+        padding: 16px;
+      }
+
+      .picker-head h3 {
+        font-size: 17px;
+      }
+
+      .picker-body {
+        padding: 14px;
+      }
+
+      .picker-options {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .picker-option {
+        min-height: 86px;
+        grid-template-columns: auto 1fr;
+        justify-items: start;
+        text-align: right;
+      }
+
+      .camera-view-wrap {
+        aspect-ratio: 3 / 4;
+        max-height: 50vh;
+      }
+
+      .camera-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .staged-preview-grid {
+        grid-template-columns: 1fr;
+        max-height: 280px;
+      }
+
+      .picker-actions {
+        position: sticky;
+        bottom: 0;
+        background: #fff;
+        padding-top: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="loading-overlay" id="loaderOverlay">
+    <div class="loader-box">
+      <div class="spinner"></div>
+      <h3>جاري فحص الدواء</h3>
+      <p>يتم الآن تحليل الصور وقراءة بيانات الدواء والتحقق من صلاحيته للنشر.</p>
+    </div>
+  </div>
+
+  <div class="image-picker-overlay" id="imagePickerOverlay">
+    <div class="image-picker-sheet">
+      <div class="picker-head">
+        <div>
+          <h3>إضافة صور الدواء</h3>
+          <p>تقدر تلتقط صورة بالكاميرا الحقيقية أو تختار صورة من الجهاز. الحد الأقصى 4 صور.</p>
+        </div>
+
+        <button type="button" class="picker-close" id="pickerCloseBtn">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="picker-body">
+        <div class="picker-options">
+          <button type="button" class="picker-option" id="capturePhotoBtn">
+            <i class="fa-solid fa-camera"></i>
+            <span>التقاط صورة</span>
+          </button>
+
+          <button type="button" class="picker-option" id="choosePhotosBtn">
+            <i class="fa-solid fa-images"></i>
+            <span>اختيار صورة</span>
+          </button>
+        </div>
+
+        <div class="camera-box" id="cameraBox">
+          <div class="camera-view-wrap">
+            <video id="cameraVideo" autoplay playsinline muted></video>
+            <div class="camera-hint">اضغط "تصوير الآن" بعد ضبط الكادر. على الموبايل يتم استخدام الكاميرا الخلفية قدر الإمكان.</div>
+          </div>
+
+          <div class="camera-actions">
+            <button type="button" class="camera-action capture" id="takeSnapshotBtn">
+              <i class="fa-solid fa-camera-retro"></i>
+              تصوير الآن
+            </button>
+
+            <button type="button" class="camera-action close" id="stopCameraBtn">
+              <i class="fa-solid fa-video-slash"></i>
+              إغلاق الكاميرا
+            </button>
+          </div>
+        </div>
+
+        <div class="picker-counter" id="pickerCounter">تم اختيار 0 من 4 صور</div>
+
+        <div class="staged-preview-grid" id="stagedPreviewGrid">
+          <div class="staged-preview-empty">لم يتم اختيار صور بعد.</div>
+        </div>
+
+        <div class="picker-actions">
+          <button type="button" class="btn btn-primary" id="pickerDoneBtn">
+            <i class="fa-solid fa-check"></i>
+            تم
+          </button>
+
+          <button type="button" class="btn btn-secondary" id="pickerCancelBtn">
+            <i class="fa-solid fa-rotate-left"></i>
+            إلغاء
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">
+          <img src="imegs/logo.png" alt="Logo">
+        </div>
+
+        <div class="brand-title">
+          <h1>صيداليه فريند</h1>
+          <p>Saydaleya Friend | رفع بيانات الدواء وفحصه قبل النشر</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <a href="home.html" class="home-btn">🏠 الرئيسية</a>
+
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span id="sessionStatus">متصل بالحساب</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="layout">
+      <aside class="card side-card">
+        <div class="side-logo">
+          <img src="imegs/logo.png" alt="Saydaleya Friend Logo">
+        </div>
+
+        <h2>رفع وفحص الدواء</h2>
+        <p>ارفع صور الدواء بوضوح، وسيتم فحص البيانات قبل نشره في قائمة الأدوية المتاحة.</p>
+      </aside>
+
+      <section class="card content-card">
+        <div class="card-header">
+          <div>
+            <h2>بيانات الدواء</h2>
+            <p>ادخل عدد الشرائط وصوّر العلبة والشرائط وتاريخ الإنتاج والانتهاء بوضوح.</p>
+          </div>
+
+          <div class="header-badge">
+            <i class="fa-solid fa-images"></i>
+            حد أقصى 4 صور
+          </div>
+        </div>
+
+        <div class="form-area">
+          <form id="medicineForm">
+            <div class="form-grid">
+              <div class="field full">
+                <label for="stripsCount">عدد الشرائط</label>
+                <input id="stripsCount" type="number" min="1" max="20" placeholder="مثال: 2" required>
+              </div>
+
+              <div class="field full">
+                <label>عدد الأقراص في كل شريط</label>
+                <div class="strip-box" id="stripsBox">
+                  <div class="small-muted">اكتب عدد الشرائط أولًا، وسيتم إنشاء خانات الشرائط تلقائيًا.</div>
+                </div>
+              </div>
+
+              <div class="field full">
+                <div class="upload-label-row">
+                  <label>صور الدواء</label>
+
+                  <button type="button" class="info-btn" id="infoBtn" aria-label="تعليمات التصوير">
+                    <i class="fa-solid fa-info"></i>
+                  </button>
+                </div>
+
+                <div class="upload-zone-wrapper">
+                  <div class="upload-zone" id="uploadZone">
+                    <i class="fa-solid fa-camera"></i>
+                    <strong>اضغط لفتح الكاميرا</strong>
+                    <span>صوّر العلبة والشرائط وتاريخ الإنتاج والانتهاء بوضوح. مسموح بحد أقصى 4 صور.</span>
+                  </div>
+
+                  <div class="instructions-panel" id="instructionsPanel">
+                    <div class="instructions-title">
+                      <i class="fa-solid fa-circle-info"></i>
+                      تعليمات مهمة
+                    </div>
+
+                    <div class="note-list">
+                      <div class="note">
+                        <i class="fa-solid fa-camera"></i>
+                        <div>لازم تكون الصور واضحة، خصوصًا اسم الدواء وتاريخ الإنتاج وتاريخ الانتهاء.</div>
+                      </div>
+
+                      <div class="note">
+                        <i class="fa-solid fa-tablets"></i>
+                        <div>النظام يقبل الأقراص والبرشام فقط، ولا يقبل السوائل أو الأدوية غير المناسبة للنشر.</div>
+                      </div>
+
+                      <div class="note">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <div>الأدوية الجدول أو المخدرة أو التي تحتاج روشتة قد تؤدي إلى رفض الدواء وقد تؤدي لحظر الحساب عند التكرار.</div>
+                      </div>
+
+                      <div class="note">
+                        <i class="fa-solid fa-calendar-xmark"></i>
+                        <div>لو تاريخ انتهاء الدواء قرب على الانتهاء أقل من 3 شهور، سيتم رفض الدواء تلقائيًا.</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <input class="hidden-input" id="galleryInput" type="file" accept="image/*" multiple>
+
+                <canvas id="cameraCanvas" style="display:none;"></canvas>
+
+                <div class="preview-grid" id="previewGrid"></div>
+              </div>
+            </div>
+
+            <div id="statusBox" class="status-box"></div>
+
+            <div class="actions">
+              <button type="submit" class="btn btn-primary" id="submitBtn">
+                <i class="fa-solid fa-paper-plane"></i>
+                رفع وفحص الدواء
+              </button>
+
+              <button type="button" class="btn btn-secondary" id="resetBtn">
+                <i class="fa-solid fa-rotate-left"></i>
+                إعادة تعيين
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const API_URL = "https://r2nhhj3jzg.execute-api.us-east-1.amazonaws.com/prod/sf-medicine-upload";
+    const MAX_IMAGES = 4;
+
+    const form = document.getElementById("medicineForm");
+    const stripsCountInput = document.getElementById("stripsCount");
+    const stripsBox = document.getElementById("stripsBox");
+    const uploadZone = document.getElementById("uploadZone");
+
+    const galleryInput = document.getElementById("galleryInput");
+    const cameraCanvas = document.getElementById("cameraCanvas");
+    const cameraVideo = document.getElementById("cameraVideo");
+    const cameraBox = document.getElementById("cameraBox");
+    const takeSnapshotBtn = document.getElementById("takeSnapshotBtn");
+    const stopCameraBtn = document.getElementById("stopCameraBtn");
+
+    const previewGrid = document.getElementById("previewGrid");
+    const statusBox = document.getElementById("statusBox");
+    const loaderOverlay = document.getElementById("loaderOverlay");
+    const submitBtn = document.getElementById("submitBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const infoBtn = document.getElementById("infoBtn");
+    const instructionsPanel = document.getElementById("instructionsPanel");
+    const sessionStatus = document.getElementById("sessionStatus");
+
+    const imagePickerOverlay = document.getElementById("imagePickerOverlay");
+    const pickerCloseBtn = document.getElementById("pickerCloseBtn");
+    const capturePhotoBtn = document.getElementById("capturePhotoBtn");
+    const choosePhotosBtn = document.getElementById("choosePhotosBtn");
+    const pickerDoneBtn = document.getElementById("pickerDoneBtn");
+    const pickerCancelBtn = document.getElementById("pickerCancelBtn");
+    const stagedPreviewGrid = document.getElementById("stagedPreviewGrid");
+    const pickerCounter = document.getElementById("pickerCounter");
+
+    let selectedImages = [];
+    let stagedImages = [];
+    let cameraStream = null;
+
+    function getUserId() {
+      return localStorage.getItem("userId") || "";
+    }
+
+    function showStatus(type, message) {
+      statusBox.className = "status-box";
+
+      if (type === "success") {
+        statusBox.classList.add("status-success");
+      } else if (type === "warning") {
+        statusBox.classList.add("status-warning");
+      } else {
+        statusBox.classList.add("status-error");
+      }
+
+      statusBox.textContent = message || "حدث خطأ غير معروف.";
+    }
+
+    function clearStatus() {
+      statusBox.className = "status-box";
+      statusBox.textContent = "";
+    }
+
+    function setLoading(isLoading) {
+      loaderOverlay.classList.toggle("show", isLoading);
+      submitBtn.disabled = isLoading;
+    }
+
+    function generateStripInputs() {
+      const count = Number(stripsCountInput.value);
+
+      stripsBox.innerHTML = "";
+
+      if (!count || count < 1) {
+        stripsBox.innerHTML = '<div class="small-muted">اكتب عدد الشرائط أولًا، وسيتم إنشاء خانات الشرائط تلقائيًا.</div>';
+        return;
+      }
+
+      for (let i = 1; i <= count; i++) {
+        const row = document.createElement("div");
+        row.className = "strip-row";
+
+        row.innerHTML = `
+          <div class="field">
+            <label>رقم الشريط</label>
+            <input type="number" value="${i}" readonly>
+          </div>
+
+          <div class="field">
+            <label>عدد الأقراص في الشريط ${i}</label>
+            <input class="strip-tablets-input" type="number" min="1" placeholder="مثال: 10" data-strip="${i}" required>
+          </div>
+        `;
+
+        stripsBox.appendChild(row);
+      }
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function dataUrlToFile(dataUrl, filename) {
+      const parts = dataUrl.split(",");
+      const mime = parts[0].match(/:(.*?);/)[1];
+      const binary = atob(parts[1]);
+      const array = new Uint8Array(binary.length);
+
+      for (let i = 0; i < binary.length; i++) {
+        array[i] = binary.charCodeAt(i);
+      }
+
+      return new File([array], filename, { type: mime });
+    }
+
+    function getTotalImageCount() {
+      return selectedImages.length + stagedImages.length;
+    }
+
+    function getRemainingImagesCount() {
+      return Math.max(0, MAX_IMAGES - getTotalImageCount());
+    }
+
+    function updatePickerControls() {
+      const total = getTotalImageCount();
+      const remaining = getRemainingImagesCount();
+
+      pickerCounter.textContent = `تم اختيار ${total} من ${MAX_IMAGES} صور`;
+
+      capturePhotoBtn.disabled = remaining <= 0;
+      choosePhotosBtn.disabled = remaining <= 0;
+      takeSnapshotBtn.disabled = remaining <= 0;
+      pickerDoneBtn.disabled = stagedImages.length === 0;
+
+      if (remaining <= 0) {
+        pickerCounter.textContent = `تم الوصول للحد الأقصى ${MAX_IMAGES} صور`;
+      }
+    }
+
+    function openImagePicker() {
+      clearStatus();
+
+      if (selectedImages.length >= MAX_IMAGES) {
+        showStatus("error", "تم الوصول للحد الأقصى 4 صور. احذف صورة قبل إضافة صورة جديدة.");
+        return;
+      }
+
+      stagedImages = [];
+      renderStagedPreviews();
+      imagePickerOverlay.classList.add("show");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeImagePicker() {
+      stopCamera();
+      stagedImages = [];
+      renderStagedPreviews();
+      imagePickerOverlay.classList.remove("show");
+      document.body.style.overflow = "";
+    }
+
+    function confirmStagedImages() {
+      if (!stagedImages.length) {
+        showStatus("error", "برجاء التقاط أو اختيار صورة واحدة على الأقل.");
+        return;
+      }
+
+      selectedImages.push(...stagedImages);
+      stagedImages = [];
+
+      renderPreviews();
+      renderStagedPreviews();
+      stopCamera();
+
+      imagePickerOverlay.classList.remove("show");
+      document.body.style.overflow = "";
+
+      clearStatus();
+    }
+
+    async function startCamera() {
+      clearStatus();
+
+      if (getRemainingImagesCount() <= 0) {
+        showStatus("error", "تم الوصول للحد الأقصى 4 صور.");
+        updatePickerControls();
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showStatus("error", "المتصفح الحالي لا يدعم فتح الكاميرا مباشرة. افتح الصفحة من Chrome أو Safari على HTTPS.");
+        return;
+      }
+
+      try {
+        stopCamera();
+
+        const constraints = {
+          audio: false,
+          video: {
+            facingMode: { ideal: "environment" },
+            width: { ideal: 1280 },
+            height: { ideal: 1600 }
+          }
+        };
+
+        cameraStream = await navigator.mediaDevices.getUserMedia(constraints);
+        cameraVideo.srcObject = cameraStream;
+        cameraBox.classList.add("show");
+
+        await cameraVideo.play();
+      } catch (err) {
+        let message = "تعذر فتح الكاميرا. تأكد إنك سمحت للمتصفح باستخدام الكاميرا.";
+
+        if (location.protocol !== "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+          message = "الكاميرا المباشرة تحتاج تشغيل الصفحة من HTTPS أو localhost.";
+        } else if (err && err.name === "NotAllowedError") {
+          message = "تم رفض صلاحية الكاميرا. افتح إعدادات المتصفح واسمح باستخدام الكاميرا.";
+        } else if (err && err.name === "NotFoundError") {
+          message = "لم يتم العثور على كاميرا في هذا الجهاز.";
+        } else if (err && err.name === "NotReadableError") {
+          message = "الكاميرا مستخدمة من تطبيق آخر. اغلق أي تطبيق يستخدم الكاميرا وجرب مرة أخرى.";
+        }
+
+        showStatus("error", message);
+      }
+    }
+
+    function stopCamera() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+      }
+
+      cameraVideo.srcObject = null;
+      cameraBox.classList.remove("show");
+    }
+
+    function takeSnapshot() {
+      clearStatus();
+
+      if (!cameraStream) {
+        showStatus("error", "افتح الكاميرا أولًا.");
+        return;
+      }
+
+      if (getRemainingImagesCount() <= 0) {
+        showStatus("error", "تم الوصول للحد الأقصى 4 صور.");
+        updatePickerControls();
+        return;
+      }
+
+      const videoWidth = cameraVideo.videoWidth;
+      const videoHeight = cameraVideo.videoHeight;
+
+      if (!videoWidth || !videoHeight) {
+        showStatus("error", "الكاميرا لم تجهز بعد. انتظر ثانية وجرب مرة أخرى.");
+        return;
+      }
+
+      cameraCanvas.width = videoWidth;
+      cameraCanvas.height = videoHeight;
+
+      const ctx = cameraCanvas.getContext("2d");
+      ctx.drawImage(cameraVideo, 0, 0, videoWidth, videoHeight);
+
+      const dataUrl = cameraCanvas.toDataURL("image/jpeg", 0.92);
+      const file = dataUrlToFile(dataUrl, `medicine-camera-${Date.now()}.jpg`);
+
+      stagedImages.push(file);
+      renderStagedPreviews();
+
+      if (getRemainingImagesCount() <= 0) {
+        stopCamera();
+      }
+    }
+
+    function renderStagedPreviews() {
+      stagedPreviewGrid.innerHTML = "";
+
+      if (!stagedImages.length) {
+        stagedPreviewGrid.innerHTML = '<div class="staged-preview-empty">لم يتم اختيار صور بعد.</div>';
+        updatePickerControls();
+        return;
+      }
+
+      stagedImages.forEach((file, index) => {
+        const preview = document.createElement("div");
+        preview.className = "preview";
+
+        const img = document.createElement("img");
+        const objectUrl = URL.createObjectURL(file);
+        img.src = objectUrl;
+
+        const removeBtn = document.createElement("button");
+        removeBtn.className = "remove-img";
+        removeBtn.type = "button";
+        removeBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+
+        removeBtn.onclick = () => {
+          URL.revokeObjectURL(objectUrl);
+          stagedImages.splice(index, 1);
+          renderStagedPreviews();
+        };
+
+        const number = document.createElement("div");
+        number.className = "image-number";
+        number.textContent = `صورة جديدة ${index + 1}`;
+
+        preview.appendChild(img);
+        preview.appendChild(removeBtn);
+        preview.appendChild(number);
+        stagedPreviewGrid.appendChild(preview);
+      });
+
+      updatePickerControls();
+    }
+
+    function addFilesToStaged(files) {
+      clearStatus();
+
+      const newFiles = Array.from(files || []).filter(file => file.type.startsWith("image/"));
+
+      if (!newFiles.length) {
+        showStatus("error", "برجاء اختيار صور فقط.");
+        return;
+      }
+
+      const remaining = getRemainingImagesCount();
+
+      if (remaining <= 0) {
+        showStatus("error", "تم الوصول للحد الأقصى 4 صور.");
+        updatePickerControls();
+        return;
+      }
+
+      const acceptedFiles = newFiles.slice(0, remaining);
+      stagedImages.push(...acceptedFiles);
+
+      if (newFiles.length > acceptedFiles.length) {
+        showStatus("warning", `تم إضافة ${acceptedFiles.length} صورة فقط لأن الحد الأقصى هو 4 صور.`);
+      }
+
+      renderStagedPreviews();
+    }
+
+    function handleFiles(files) {
+      clearStatus();
+
+      const newFiles = Array.from(files || []).filter(file => file.type.startsWith("image/"));
+
+      if (!newFiles.length) {
+        showStatus("error", "برجاء اختيار صور فقط.");
+        return;
+      }
+
+      const remaining = MAX_IMAGES - selectedImages.length;
+
+      if (remaining <= 0) {
+        showStatus("error", "تم الوصول للحد الأقصى 4 صور.");
+        return;
+      }
+
+      const acceptedFiles = newFiles.slice(0, remaining);
+      selectedImages.push(...acceptedFiles);
+
+      if (newFiles.length > acceptedFiles.length) {
+        showStatus("warning", `تم إضافة ${acceptedFiles.length} صورة فقط لأن الحد الأقصى هو 4 صور.`);
+      }
+
+      renderPreviews();
+    }
+
+    function renderPreviews() {
+      previewGrid.innerHTML = "";
+
+      selectedImages.forEach((file, index) => {
+        const preview = document.createElement("div");
+        preview.className = "preview";
+
+        const img = document.createElement("img");
+        const objectUrl = URL.createObjectURL(file);
+        img.src = objectUrl;
+
+        const removeBtn = document.createElement("button");
+        removeBtn.className = "remove-img";
+        removeBtn.type = "button";
+        removeBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+
+        removeBtn.onclick = () => {
+          URL.revokeObjectURL(objectUrl);
+          selectedImages.splice(index, 1);
+          renderPreviews();
+        };
+
+        const number = document.createElement("div");
+        number.className = "image-number";
+        number.textContent = `صورة ${index + 1}`;
+
+        preview.appendChild(img);
+        preview.appendChild(removeBtn);
+        preview.appendChild(number);
+        previewGrid.appendChild(preview);
+      });
+    }
+
+    function getStripsData() {
+      const inputs = Array.from(document.querySelectorAll(".strip-tablets-input"));
+
+      return inputs.map(input => ({
+        stripNumber: Number(input.dataset.strip),
+        tabletsCount: Number(input.value)
+      }));
+    }
+
+    function validateForm() {
+      const userId = getUserId();
+
+      if (!userId) {
+        sessionStatus.textContent = "لا يوجد userId";
+        showStatus("error", "Access Denied");
+        return false;
+      }
+
+      const stripsCount = Number(stripsCountInput.value);
+
+      if (!stripsCount || stripsCount < 1) {
+        showStatus("error", "برجاء إدخال عدد الشرائط بشكل صحيح.");
+        stripsCountInput.focus();
+        return false;
+      }
+
+      const strips = getStripsData();
+
+      if (strips.length !== stripsCount) {
+        showStatus("error", "برجاء إدخال عدد الأقراص لكل شريط.");
+        return false;
+      }
+
+      const invalidStrip = strips.find(s => !s.tabletsCount || s.tabletsCount < 1);
+
+      if (invalidStrip) {
+        showStatus("error", `برجاء إدخال عدد الأقراص في الشريط رقم ${invalidStrip.stripNumber}.`);
+        return false;
+      }
+
+      if (!selectedImages.length) {
+        showStatus("error", "برجاء رفع صورة واحدة على الأقل للدواء.");
+        return false;
+      }
+
+      if (selectedImages.length > MAX_IMAGES) {
+        showStatus("error", "غير مسموح بإرسال أكثر من 4 صور للدواء.");
+        return false;
+      }
+
+      return true;
+    }
+
+    async function buildPayload() {
+      const images = [];
+
+      for (const file of selectedImages) {
+        const base64 = await fileToBase64(file);
+        images.push(base64);
+      }
+
+      return {
+        userId: getUserId(),
+        stripsCount: Number(stripsCountInput.value),
+        strips: getStripsData(),
+        images: images
+      };
+    }
+
+    function tryParseJson(value) {
+      if (typeof value !== "string") {
+        return value;
+      }
+
+      try {
+        return JSON.parse(value);
+      } catch {
+        return value;
+      }
+    }
+
+    function normalizeApiResult(rawText, httpStatus) {
+      let parsed = tryParseJson(rawText);
+
+      if (!parsed || typeof parsed !== "object") {
+        return {
+          ok: false,
+          statusCode: httpStatus,
+          message: rawText || "حدث خطأ غير معروف."
+        };
+      }
+
+      if (typeof parsed.body !== "undefined") {
+        const body = tryParseJson(parsed.body);
+
+        if (body && typeof body === "object") {
+          return {
+            ...parsed,
+            ...body,
+            statusCode: parsed.statusCode || httpStatus
+          };
+        }
+
+        return {
+          ...parsed,
+          ok: false,
+          statusCode: parsed.statusCode || httpStatus,
+          message: String(parsed.body || "حدث خطأ غير معروف.")
+        };
+      }
+
+      return {
+        ...parsed,
+        statusCode: parsed.statusCode || httpStatus
+      };
+    }
+
+    function formatApiMessage(result) {
+      let msg = result.message || "";
+
+      if (!msg) {
+        if (result.ok === true) {
+          msg = "تم رفع الدواء وفحصه بنجاح.";
+        } else {
+          msg = "تم رفض الطلب من السيرفر.";
+        }
+      }
+
+      if (result.medicineId) {
+        msg += `\n\nرقم الدواء: ${result.medicineId}`;
+      }
+
+      if (result.harmfulMedicationCount !== undefined) {
+        msg += `\n\nعدد محاولات رفع أدوية مرفوضة: ${result.harmfulMedicationCount}`;
+      }
+
+      if (result.medicineInfo && typeof result.medicineInfo === "object") {
+        msg += "\n\nبيانات الدواء المستخرجة:";
+
+        const labels = {
+          "Medication name": "اسم الدواء",
+          "Production date": "تاريخ الإنتاج",
+          "Expiration date": "تاريخ الانتهاء",
+          "Does this medication contain any prohibited substances": "هل يحتوي على مواد ممنوعة",
+          "Is this medication controlled, liquid, or does it require a doctor's consultation/prescription": "هل هو جدول أو سائل أو يحتاج روشتة/استشارة طبيب",
+          "Is this medication narcotic or controlled/scheduled": "هل هو دواء مخدر أو جدول",
+          "Is this medication pills/tablets": "هل هو أقراص/برشام",
+          "Original number of tablets/pills": "عدد الأقراص الأصلي",
+          "Medication physical form": "الشكل الدوائي"
+        };
+
+        Object.entries(result.medicineInfo).forEach(([key, value]) => {
+          msg += `\n- ${labels[key] || key}: ${value}`;
+        });
+      }
+
+      return msg;
+    }
+
+    infoBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      instructionsPanel.classList.toggle("show");
+    });
+
+    uploadZone.addEventListener("click", () => {
+      openImagePicker();
+    });
+
+    capturePhotoBtn.addEventListener("click", () => {
+      startCamera();
+    });
+
+    takeSnapshotBtn.addEventListener("click", () => {
+      takeSnapshot();
+    });
+
+    stopCameraBtn.addEventListener("click", () => {
+      stopCamera();
+    });
+
+    choosePhotosBtn.addEventListener("click", () => {
+      if (getRemainingImagesCount() <= 0) {
+        showStatus("error", "تم الوصول للحد الأقصى 4 صور.");
+        updatePickerControls();
+        return;
+      }
+
+      stopCamera();
+      galleryInput.value = "";
+      galleryInput.click();
+    });
+
+    galleryInput.addEventListener("change", () => {
+      addFilesToStaged(galleryInput.files);
+      galleryInput.value = "";
+    });
+
+    pickerDoneBtn.addEventListener("click", confirmStagedImages);
+    pickerCancelBtn.addEventListener("click", closeImagePicker);
+    pickerCloseBtn.addEventListener("click", closeImagePicker);
+
+    imagePickerOverlay.addEventListener("click", (e) => {
+      if (e.target === imagePickerOverlay) {
+        closeImagePicker();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && imagePickerOverlay.classList.contains("show")) {
+        closeImagePicker();
+      }
+    });
+
+    uploadZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      uploadZone.style.opacity = "0.82";
+    });
+
+    uploadZone.addEventListener("dragleave", () => {
+      uploadZone.style.opacity = "1";
+    });
+
+    uploadZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      uploadZone.style.opacity = "1";
+      handleFiles(e.dataTransfer.files);
+    });
+
+    stripsCountInput.addEventListener("input", generateStripInputs);
+
+    resetBtn.addEventListener("click", () => {
+      form.reset();
+      selectedImages = [];
+      stagedImages = [];
+      stopCamera();
+      renderPreviews();
+      renderStagedPreviews();
+      generateStripInputs();
+      clearStatus();
+      instructionsPanel.classList.remove("show");
+      imagePickerOverlay.classList.remove("show");
+      document.body.style.overflow = "";
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearStatus();
+
+      if (!validateForm()) {
+        return;
+      }
+
+      try {
+        setLoading(true);
+
+        const payload = await buildPayload();
+
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const text = await res.text();
+        const result = normalizeApiResult(text, res.status);
+
+        const statusCode = Number(result.statusCode || res.status);
+        const isSuccess = res.ok && result.ok === true;
+        const isForbidden = statusCode === 403 || res.status === 403;
+
+        if (isSuccess) {
+          showStatus("success", formatApiMessage(result));
+
+          form.reset();
+          selectedImages = [];
+          stagedImages = [];
+          stopCamera();
+          renderPreviews();
+          renderStagedPreviews();
+          generateStripInputs();
+          instructionsPanel.classList.remove("show");
+          imagePickerOverlay.classList.remove("show");
+          document.body.style.overflow = "";
+        } else {
+          showStatus(isForbidden ? "warning" : "error", formatApiMessage(result));
+        }
+
+      } catch (err) {
+        showStatus("error", "حدث خطأ أثناء إرسال البيانات. برجاء المحاولة مرة أخرى.\n\n" + err.message);
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    window.addEventListener("beforeunload", () => {
+      stopCamera();
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const userId = getUserId();
+
+      if (!userId) {
+        sessionStatus.textContent = "لا يوجد userId";
+        showStatus("error", "Access Denied");
+        submitBtn.disabled = true;
+      }
+
+      generateStripInputs();
+      renderStagedPreviews();
+    });
+  </script>
+</body>
+
+</html>

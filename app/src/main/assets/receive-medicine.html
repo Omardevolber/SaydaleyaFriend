@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استلام الدواء - Saydaleya Friend</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary: #16a34a;
+            --primary-dark: #15803d;
+            --danger: #dc2626;
+            --dark: #0f172a;
+            --muted: #64748b;
+            --card: rgba(255, 255, 255, 0.94);
+            --bg1: #ecfdf5;
+            --bg2: #eff6ff;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Tahoma", "Arial", sans-serif;
+            background:
+                radial-gradient(circle at top right, rgba(34, 197, 94, 0.22), transparent 35%),
+                radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.18), transparent 35%),
+                linear-gradient(135deg, var(--bg1), var(--bg2));
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        .page {
+            width: 100%;
+            min-height: 100vh;
+            padding: 18px 14px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 16px;
+            background: white;
+            border: 1px solid rgba(22, 163, 74, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+            overflow: hidden;
+        }
+
+        .logo img {
+            width: 35px;
+            height: 35px;
+            object-fit: contain;
+        }
+
+        .brand-text h1 {
+            font-size: 17px;
+            font-weight: 900;
+            color: #064e3b;
+            line-height: 1.3;
+        }
+
+        .brand-text p {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .home-btn {
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-radius: 15px;
+            background: white;
+            color: #064e3b;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .scanner-card {
+            position: relative;
+            width: 100%;
+            background: var(--card);
+            border: 1px solid rgba(22, 163, 74, 0.18);
+            border-radius: 28px;
+            box-shadow: 0 20px 55px rgba(15, 23, 42, 0.12);
+            padding: 14px;
+            overflow: hidden;
+            backdrop-filter: blur(18px);
+        }
+
+        .camera-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 24px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at top, rgba(34, 197, 94, 0.22), transparent 35%),
+                linear-gradient(135deg, #020617, #0f172a);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+            background: #020617;
+        }
+
+        canvas {
+            display: none;
+        }
+
+        .camera-placeholder {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 22px;
+            text-align: center;
+            color: white;
+        }
+
+        .camera-placeholder .camera-icon {
+            width: 76px;
+            height: 76px;
+            border-radius: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            font-size: 36px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
+        }
+
+        .camera-placeholder h2 {
+            font-size: 17px;
+            font-weight: 900;
+            line-height: 1.6;
+        }
+
+        .camera-placeholder p {
+            font-size: 12px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.78);
+            max-width: 280px;
+        }
+
+        .open-camera-btn {
+            width: 100%;
+            max-width: 230px;
+            border: none;
+            border-radius: 18px;
+            padding: 14px 16px;
+            background: linear-gradient(135deg, #22c55e, #15803d);
+            color: white;
+            font-size: 14px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 16px 35px rgba(34, 197, 94, 0.35);
+        }
+
+        .open-camera-btn:active {
+            transform: scale(0.98);
+        }
+
+        .scan-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scan-frame {
+            width: 78%;
+            height: 78%;
+            border-radius: 24px;
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.55);
+            box-shadow:
+                0 0 0 999px rgba(2, 6, 23, 0.28),
+                inset 0 0 40px rgba(34, 197, 94, 0.12);
+        }
+
+        .corner {
+            position: absolute;
+            width: 34px;
+            height: 34px;
+            border-color: #22c55e;
+            border-style: solid;
+        }
+
+        .corner.tl {
+            top: -3px;
+            right: -3px;
+            border-width: 4px 4px 0 0;
+            border-radius: 0 18px 0 0;
+        }
+
+        .corner.tr {
+            top: -3px;
+            left: -3px;
+            border-width: 4px 0 0 4px;
+            border-radius: 18px 0 0 0;
+        }
+
+        .corner.bl {
+            bottom: -3px;
+            right: -3px;
+            border-width: 0 4px 4px 0;
+            border-radius: 0 0 18px 0;
+        }
+
+        .corner.br {
+            bottom: -3px;
+            left: -3px;
+            border-width: 0 0 4px 4px;
+            border-radius: 0 0 0 18px;
+        }
+
+        .scan-line {
+            position: absolute;
+            right: 8%;
+            left: 8%;
+            top: 12%;
+            height: 3px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, transparent, #22c55e, transparent);
+            box-shadow: 0 0 16px rgba(34, 197, 94, 0.95);
+            animation: scanMove 2.2s ease-in-out infinite;
+        }
+
+        @keyframes scanMove {
+            0%, 100% {
+                top: 12%;
+            }
+            50% {
+                top: 86%;
+            }
+        }
+
+        .status-card {
+            background: white;
+            border-radius: 24px;
+            padding: 16px;
+            border: 1px solid rgba(22, 163, 74, 0.14);
+            box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+        }
+
+        .status-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+            font-weight: 900;
+            color: #064e3b;
+            margin-bottom: 8px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background: var(--primary);
+            box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.12);
+        }
+
+        .status-text {
+            font-size: 13px;
+            line-height: 1.8;
+            color: var(--muted);
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .btn {
+            flex: 1;
+            border: none;
+            border-radius: 16px;
+            padding: 13px 12px;
+            font-size: 14px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 12px 25px rgba(22, 163, 74, 0.28);
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .message {
+            position: fixed;
+            right: 14px;
+            left: 14px;
+            bottom: 18px;
+            z-index: 50;
+            display: none;
+            padding: 14px 15px;
+            border-radius: 18px;
+            color: white;
+            font-size: 13px;
+            font-weight: 800;
+            line-height: 1.6;
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.22);
+        }
+
+        .message.success {
+            background: linear-gradient(135deg, #16a34a, #15803d);
+        }
+
+        .message.error {
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+        }
+
+        .message.warning {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        .loading-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .loading-card {
+            width: 100%;
+            max-width: 330px;
+            background: white;
+            border-radius: 26px;
+            padding: 24px 18px;
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+        }
+
+        .spinner {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 5px solid #dcfce7;
+            border-top-color: #16a34a;
+            margin: 0 auto 14px;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-card h3 {
+            font-size: 16px;
+            color: #064e3b;
+            margin-bottom: 6px;
+        }
+
+        .loading-card p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .manual-card {
+            background: rgba(255, 255, 255, 0.86);
+            border-radius: 22px;
+            padding: 14px;
+            border: 1px solid rgba(22, 163, 74, 0.12);
+        }
+
+        .manual-card summary {
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 900;
+            color: #064e3b;
+        }
+
+        .manual-card p {
+            margin-top: 10px;
+            font-size: 12px;
+            line-height: 1.8;
+            color: var(--muted);
+        }
+
+        @media (max-width: 380px) {
+            .page {
+                padding: 14px 10px 24px;
+            }
+
+            .brand-text h1 {
+                font-size: 15px;
+            }
+
+            .scanner-card {
+                padding: 10px;
+                border-radius: 24px;
+            }
+
+            .camera-box {
+                border-radius: 20px;
+            }
+
+            .scan-frame {
+                width: 80%;
+                height: 80%;
+                border-radius: 20px;
+            }
+
+            .camera-placeholder {
+                padding: 18px;
+            }
+
+            .camera-placeholder h2 {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <div class="header">
+            <div class="brand">
+                <div class="logo">
+                    <img src="imegs/logo.png" alt="Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='💊';">
+                </div>
+                <div class="brand-text">
+                    <h1>استلام الدواء</h1>
+                    <p>وجّه الكاميرا نحو كود الدواء</p>
+                </div>
+            </div>
+
+            <button class="home-btn" onclick="goHome()">⌂</button>
+        </div>
+
+        <div class="scanner-card">
+            <div class="camera-box">
+                <video id="video" autoplay playsinline webkit-playsinline muted></video>
+
+                <div class="camera-placeholder" id="cameraPlaceholder">
+                    <div class="camera-icon">📷</div>
+                    <h2>اضغط لفتح الكاميرا</h2>
+                    <p>
+                        يجب فتح الكاميرا بضغطة منك حتى يظهر طلب الصلاحية في المتصفح أو الويب آب.
+                    </p>
+                    <button class="open-camera-btn" id="openCameraBtn" type="button" onclick="startScanner()">
+                        فتح الكاميرا الآن
+                    </button>
+                </div>
+
+                <div class="scan-overlay" id="scanOverlay">
+                    <div class="scan-frame">
+                        <span class="corner tl"></span>
+                        <span class="corner tr"></span>
+                        <span class="corner bl"></span>
+                        <span class="corner br"></span>
+                        <span class="scan-line"></span>
+                    </div>
+                </div>
+            </div>
+
+            <canvas id="canvas"></canvas>
+        </div>
+
+        <div class="status-card">
+            <div class="status-title">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusTitle">الكاميرا جاهزة للفتح</span>
+            </div>
+
+            <div class="status-text" id="statusText">
+                اضغط على زر فتح الكاميرا، وبعد ظهور طلب الصلاحية اختر السماح.
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-primary" id="restartBtn" onclick="restartScanner()" disabled>
+                    إعادة الفحص
+                </button>
+                <button class="btn btn-secondary" onclick="goHome()">
+                    الصفحة الرئيسية
+                </button>
+            </div>
+        </div>
+
+        <details class="manual-card">
+            <summary>تعليمات سريعة</summary>
+            <p>
+                افتح الصفحة من الموبايل، اضغط على فتح الكاميرا، اسمح باستخدام الكاميرا،
+                ثم قرّب QR Code الخاص بالدواء. بعد قراءة الكود سيتم تسجيل استلام الدواء تلقائيًا.
+            </p>
+        </details>
+    </div>
+
+    <div class="loading-layer" id="loadingLayer">
+        <div class="loading-card">
+            <div class="spinner"></div>
+            <h3>جاري تسجيل استلام الدواء</h3>
+            <p>برجاء الانتظار، يتم تحديث حالة الدواء الآن.</p>
+        </div>
+    </div>
+
+    <div class="message" id="messageBox"></div>
+
+    <script>
+        const API_URL = "https://r2nhhj3jzg.execute-api.us-east-1.amazonaws.com/prod/receive-medicine";
+
+        const video = document.getElementById("video");
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+
+        const statusTitle = document.getElementById("statusTitle");
+        const statusText = document.getElementById("statusText");
+        const statusDot = document.getElementById("statusDot");
+        const restartBtn = document.getElementById("restartBtn");
+        const loadingLayer = document.getElementById("loadingLayer");
+        const messageBox = document.getElementById("messageBox");
+        const cameraPlaceholder = document.getElementById("cameraPlaceholder");
+        const openCameraBtn = document.getElementById("openCameraBtn");
+        const scanOverlay = document.getElementById("scanOverlay");
+
+        let stream = null;
+        let scanning = false;
+        let requestSent = false;
+        let animationId = null;
+        let isStartingCamera = false;
+
+        document.addEventListener("DOMContentLoaded", function () {
+            prepareCameraPage();
+        });
+
+        function prepareCameraPage() {
+            setStatus(
+                "الكاميرا جاهزة للفتح",
+                "اضغط على زر فتح الكاميرا، وبعد ظهور طلب الصلاحية اختر السماح.",
+                "normal"
+            );
+
+            video.style.display = "none";
+            cameraPlaceholder.style.display = "flex";
+            scanOverlay.style.display = "none";
+            restartBtn.disabled = true;
+        }
+
+        async function startScanner() {
+            if (isStartingCamera) {
+                return;
+            }
+
+            try {
+                isStartingCamera = true;
+                requestSent = false;
+                scanning = false;
+                restartBtn.disabled = true;
+                openCameraBtn.disabled = true;
+
+                setStatus("جاري طلب صلاحية الكاميرا...", "لو ظهر طلب صلاحية، اضغط سماح لاستخدام الكاميرا.", "normal");
+
+                if (!window.isSecureContext) {
+                    showMessage("لا يمكن تشغيل الكاميرا إلا من HTTPS أو localhost.", "error");
+                    setStatus("الصفحة غير آمنة", "افتح الصفحة من رابط HTTPS حتى تعمل الكاميرا.", "error");
+                    openCameraBtn.disabled = false;
+                    isStartingCamera = false;
+                    return;
+                }
+
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    showMessage("المتصفح لا يدعم تشغيل الكاميرا.", "error");
+                    setStatus("الكاميرا غير مدعومة", "استخدم متصفح حديث مثل Chrome أو Safari على الموبايل.", "error");
+                    openCameraBtn.disabled = false;
+                    isStartingCamera = false;
+                    return;
+                }
+
+                stopCamera();
+
+                try {
+                    stream = await navigator.mediaDevices.getUserMedia({
+                        video: {
+                            facingMode: { exact: "environment" },
+                            width: { ideal: 1280 },
+                            height: { ideal: 1280 }
+                        },
+                        audio: false
+                    });
+                } catch (firstError) {
+                    console.warn("Back camera exact failed, trying ideal environment:", firstError);
+
+                    try {
+                        stream = await navigator.mediaDevices.getUserMedia({
+                            video: {
+                                facingMode: { ideal: "environment" },
+                                width: { ideal: 1280 },
+                                height: { ideal: 1280 }
+                            },
+                            audio: false
+                        });
+                    } catch (secondError) {
+                        console.warn("Environment camera failed, trying any camera:", secondError);
+
+                        stream = await navigator.mediaDevices.getUserMedia({
+                            video: true,
+                            audio: false
+                        });
+                    }
+                }
+
+                video.srcObject = stream;
+                video.setAttribute("playsinline", "");
+                video.setAttribute("webkit-playsinline", "");
+                video.muted = true;
+
+                await waitForVideoReady();
+
+                try {
+                    await video.play();
+                } catch (playError) {
+                    console.warn("video.play failed:", playError);
+                }
+
+                cameraPlaceholder.style.display = "none";
+                video.style.display = "block";
+                scanOverlay.style.display = "flex";
+
+                scanning = true;
+                restartBtn.disabled = false;
+
+                setStatus("الكاميرا تعمل الآن", "قرّب QR Code داخل المربع وسيتم قراءته تلقائيًا.", "normal");
+
+                scanLoop();
+
+            } catch (error) {
+                console.error(error);
+
+                let userMessage = "تعذر تشغيل الكاميرا. تأكد من السماح باستخدام الكاميرا.";
+
+                if (error && error.name === "NotAllowedError") {
+                    userMessage = "تم رفض صلاحية الكاميرا. افتح إعدادات الموقع واختر السماح للكاميرا.";
+                } else if (error && error.name === "NotFoundError") {
+                    userMessage = "لم يتم العثور على كاميرا في هذا الجهاز.";
+                } else if (error && error.name === "NotReadableError") {
+                    userMessage = "الكاميرا مستخدمة في تطبيق آخر. اقفل أي تطبيق يستخدم الكاميرا وحاول مرة أخرى.";
+                } else if (error && error.name === "OverconstrainedError") {
+                    userMessage = "لم يتم العثور على كاميرا مناسبة. حاول مرة أخرى.";
+                } else if (error && error.name === "SecurityError") {
+                    userMessage = "المتصفح منع الكاميرا بسبب إعدادات الأمان. افتح الصفحة من HTTPS.";
+                }
+
+                showMessage(userMessage, "error");
+                setStatus("فشل تشغيل الكاميرا", userMessage, "error");
+
+                cameraPlaceholder.style.display = "flex";
+                video.style.display = "none";
+                scanOverlay.style.display = "none";
+
+                openCameraBtn.disabled = false;
+                restartBtn.disabled = false;
+            } finally {
+                isStartingCamera = false;
+                openCameraBtn.disabled = false;
+            }
+        }
+
+        function waitForVideoReady() {
+            return new Promise((resolve) => {
+                if (video.readyState >= 2 && video.videoWidth > 0) {
+                    resolve();
+                    return;
+                }
+
+                const done = () => {
+                    video.removeEventListener("loadedmetadata", done);
+                    video.removeEventListener("canplay", done);
+                    resolve();
+                };
+
+                video.addEventListener("loadedmetadata", done, { once: true });
+                video.addEventListener("canplay", done, { once: true });
+
+                setTimeout(resolve, 1800);
+            });
+        }
+
+        function scanLoop() {
+            if (!scanning || requestSent) {
+                return;
+            }
+
+            if (video.readyState === video.HAVE_ENOUGH_DATA && video.videoWidth > 0 && video.videoHeight > 0) {
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+                const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                const code = jsQR(imageData.data, imageData.width, imageData.height, {
+                    inversionAttempts: "dontInvert"
+                });
+
+                if (code && code.data) {
+                    handleQrData(code.data);
+                    return;
+                }
+            }
+
+            animationId = requestAnimationFrame(scanLoop);
+        }
+
+        async function handleQrData(qrText) {
+            if (requestSent) {
+                return;
+            }
+
+            requestSent = true;
+            scanning = false;
+
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+
+            setStatus("تم قراءة QR Code", "جاري تسجيل استلام الدواء...", "normal");
+
+            const parsedData = parseQrText(qrText);
+            const accountUserId = localStorage.getItem("userId");
+
+            if (!accountUserId) {
+                restartBtn.disabled = false;
+                showMessage("لم يتم العثور على userId في localStorage.", "error");
+                setStatus("بيانات الحساب غير موجودة", "سجّل الدخول مرة أخرى ثم حاول من جديد.", "error");
+                return;
+            }
+
+            if (!parsedData.medicineOwnerUserId || !parsedData.medicineId) {
+                restartBtn.disabled = false;
+                showMessage("QR Code غير صحيح. لازم يحتوي على userId و medicineId.", "error");
+                setStatus("QR Code غير صحيح", "تأكد أن الكود يحتوي على userId و medicineId.", "error");
+                return;
+            }
+
+            await receiveMedicine({
+                accountUserId: accountUserId,
+                medicineOwnerUserId: parsedData.medicineOwnerUserId,
+                medicineId: parsedData.medicineId
+            });
+        }
+
+        function parseQrText(text) {
+            let medicineOwnerUserId = "";
+            let medicineId = "";
+
+            const cleanText = String(text || "").trim();
+
+            try {
+                const jsonData = JSON.parse(cleanText);
+
+                medicineOwnerUserId =
+                    jsonData.userId ||
+                    jsonData.ownerUserId ||
+                    jsonData.medicineOwnerUserId ||
+                    "";
+
+                medicineId =
+                    jsonData.medicineId ||
+                    jsonData.id ||
+                    "";
+
+                return {
+                    medicineOwnerUserId: String(medicineOwnerUserId).trim(),
+                    medicineId: String(medicineId).trim()
+                };
+            } catch (e) {}
+
+            const lines = cleanText
+                .split(/\r?\n/)
+                .map(line => line.trim())
+                .filter(Boolean);
+
+            lines.forEach(line => {
+                const parts = line.split(":");
+                if (parts.length < 2) return;
+
+                const key = parts[0].trim().toLowerCase().replace(/\s+/g, "");
+                const value = parts.slice(1).join(":").trim();
+
+                if (
+                    key === "userid" ||
+                    key === "user_id" ||
+                    key === "owneruserid" ||
+                    key === "medicineowneruserid"
+                ) {
+                    medicineOwnerUserId = value;
+                }
+
+                if (
+                    key === "medicineid" ||
+                    key === "medicine_id"
+                ) {
+                    medicineId = value;
+                }
+            });
+
+            if (!medicineOwnerUserId) {
+                const userIdMatch = cleanText.match(/userId\s*:\s*([^\n\r]+)/i);
+                if (userIdMatch) {
+                    medicineOwnerUserId = userIdMatch[1].trim();
+                }
+            }
+
+            if (!medicineId) {
+                const medicineIdMatch = cleanText.match(/medicineId\s*:\s*([^\n\r]+)/i);
+                if (medicineIdMatch) {
+                    medicineId = medicineIdMatch[1].trim();
+                }
+            }
+
+            return {
+                medicineOwnerUserId: medicineOwnerUserId,
+                medicineId: medicineId
+            };
+        }
+
+        function normalizeLambdaResponse(data, httpStatus) {
+            let normalized = data;
+
+            if (data && typeof data.body === "string") {
+                try {
+                    normalized = JSON.parse(data.body);
+                } catch (e) {
+                    normalized = {
+                        success: false,
+                        message: data.body
+                    };
+                }
+            }
+
+            if (!normalized || typeof normalized !== "object") {
+                normalized = {
+                    success: false,
+                    message: "رد السيرفر غير مفهوم"
+                };
+            }
+
+            const lambdaStatusCode = data && data.statusCode ? Number(data.statusCode) : httpStatus;
+
+            return {
+                statusCode: lambdaStatusCode,
+                body: normalized
+            };
+        }
+
+        async function receiveMedicine(payload) {
+            try {
+                showLoading(true);
+
+                const res = await fetch(API_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                let rawData = null;
+
+                try {
+                    rawData = await res.json();
+                } catch (e) {
+                    rawData = {
+                        success: false,
+                        message: "رد السيرفر غير مفهوم"
+                    };
+                }
+
+                const normalizedResponse = normalizeLambdaResponse(rawData, res.status);
+                const statusCode = normalizedResponse.statusCode;
+                const data = normalizedResponse.body;
+
+                showLoading(false);
+                restartBtn.disabled = false;
+
+                if (!res.ok || statusCode >= 400 || data.success === false) {
+                    let msg = data.message || "فشل تسجيل استلام الدواء.";
+
+                    if (
+                        statusCode === 409 ||
+                        data.errorCode === "ConditionalCheckFailedException"
+                    ) {
+                        msg = "هذا الدواء تم استلامه بالفعل أو غير متاح للاستلام.";
+                    }
+
+                    showMessage(msg, "error");
+                    setStatus("فشل استلام الدواء", msg, "error");
+                    return;
+                }
+
+                let successMessage = data.message || "تم استلام الدواء بنجاح";
+
+                if (data.medicineName) {
+                    successMessage = `تم استلام دواء ${data.medicineName} بنجاح`;
+                }
+
+                showMessage(successMessage, "success");
+                setStatus("تم استلام الدواء بنجاح", successMessage, "success");
+
+                if (navigator.vibrate) {
+                    navigator.vibrate([120, 80, 120]);
+                }
+
+            } catch (error) {
+                console.error(error);
+                showLoading(false);
+                restartBtn.disabled = false;
+                showMessage("حدث خطأ في الاتصال بالسيرفر.", "error");
+                setStatus("خطأ في الاتصال", "تأكد من الإنترنت وحاول مرة أخرى.", "error");
+            }
+        }
+
+        function restartScanner() {
+            stopCamera();
+            requestSent = false;
+            scanning = false;
+
+            cameraPlaceholder.style.display = "flex";
+            video.style.display = "none";
+            scanOverlay.style.display = "none";
+
+            setStatus("اضغط لفتح الكاميرا مرة أخرى", "اضغط على زر فتح الكاميرا لبدء فحص جديد.", "normal");
+            restartBtn.disabled = true;
+        }
+
+        function stopCamera() {
+            scanning = false;
+
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+
+            video.pause();
+            video.srcObject = null;
+        }
+
+        function setStatus(title, text, type) {
+            statusTitle.textContent = title;
+            statusText.textContent = text;
+
+            if (type === "success") {
+                statusDot.style.background = "#16a34a";
+                statusDot.style.boxShadow = "0 0 0 6px rgba(34, 197, 94, 0.12)";
+            } else if (type === "error") {
+                statusDot.style.background = "#dc2626";
+                statusDot.style.boxShadow = "0 0 0 6px rgba(220, 38, 38, 0.12)";
+            } else {
+                statusDot.style.background = "#16a34a";
+                statusDot.style.boxShadow = "0 0 0 6px rgba(34, 197, 94, 0.12)";
+            }
+        }
+
+        function showLoading(show) {
+            loadingLayer.style.display = show ? "flex" : "none";
+        }
+
+        function showMessage(text, type) {
+            messageBox.textContent = text;
+            messageBox.className = "message " + type;
+            messageBox.style.display = "block";
+
+            setTimeout(() => {
+                messageBox.style.display = "none";
+            }, 4500);
+        }
+
+        function goHome() {
+            stopCamera();
+            window.location.href = "home.html";
+        }
+
+        window.addEventListener("beforeunload", function () {
+            stopCamera();
+        });
+
+        document.addEventListener("visibilitychange", function () {
+            if (document.hidden) {
+                stopCamera();
+            }
+        });
+    </script>
+</body>
+</html>

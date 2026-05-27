@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>صيدلية فريند</title>
+
+  <style>
+    :root {
+      --primary: #0f9f83;
+      --primary2: #20c997;
+      --bg: #eefbf7;
+      --card: #ffffff;
+      --text: #10231e;
+      --muted: #6b7c76;
+      --border: rgba(15, 159, 131, 0.16);
+      --shadow: 0 14px 34px rgba(8, 90, 74, 0.12);
+      --radius: 24px;
+      --danger: #dc3545;
+      --warning: #f39c12;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(32,201,151,.18), transparent 35%),
+        radial-gradient(circle at bottom left, rgba(15,159,131,.12), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 12px 12px 90px;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(238, 251, 247, .92);
+      backdrop-filter: blur(16px);
+      padding: 10px 0 12px;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .menu-btn {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 16px;
+      background: #fff;
+      color: var(--primary);
+      font-size: 24px;
+      font-weight: 900;
+      box-shadow: 0 10px 24px rgba(8, 90, 74, .08);
+      cursor: pointer;
+    }
+
+    .brand {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .brand p {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .profile-area {
+      flex-shrink: 0;
+    }
+
+    .profile-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.35), rgba(255,255,255,.08)),
+        linear-gradient(135deg, var(--primary), var(--primary2));
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(8, 90, 74, .16);
+      cursor: pointer;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 1;
+      visibility: visible;
+      background: linear-gradient(135deg, var(--primary), var(--primary2));
+      transform: translateZ(0);
+    }
+
+    .sign-in-btn {
+      border: 0;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--primary), var(--primary2));
+      color: #fff;
+      font-family: inherit;
+      font-weight: 900;
+      padding: 11px 13px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(8, 90, 74, .14);
+    }
+
+    .search-box {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px 13px;
+      box-shadow: 0 10px 24px rgba(8, 90, 74, .06);
+    }
+
+    .search-box input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      font-family: inherit;
+      background: transparent;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: 0 10px 24px rgba(8, 90, 74, .06);
+    }
+
+    .stat span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat strong {
+      font-size: 22px;
+      color: var(--primary);
+      font-weight: 900;
+    }
+
+    .section-row {
+      margin: 16px 2px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-row h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .refresh-btn {
+      border: 0;
+      background: #fff;
+      color: var(--primary);
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(8, 90, 74, .07);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+
+    .image-box {
+      position: relative;
+      width: 100%;
+      height: 260px;
+      background:
+        linear-gradient(135deg, rgba(15,159,131,.09), rgba(32,201,151,.12)),
+        #f8fffc;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(15,159,131,.08);
+    }
+
+    .med-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      padding: 8px;
+    }
+
+    .no-img {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 9px;
+      color: var(--primary);
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .no-img-icon {
+      width: 66px;
+      height: 66px;
+      border-radius: 22px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      box-shadow: 0 10px 22px rgba(8,90,74,.08);
+    }
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 39px;
+      height: 39px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(255,255,255,.92);
+      color: var(--primary);
+      font-size: 23px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,.14);
+      cursor: pointer;
+      z-index: 3;
+    }
+
+    .arrow:disabled {
+      opacity: .35;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .arrow.right {
+      right: 10px;
+    }
+
+    .arrow.left {
+      left: 10px;
+    }
+
+    .counter {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 25, 22, .78);
+      color: #fff;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      z-index: 4;
+    }
+
+    .card-body {
+      padding: 14px;
+    }
+
+    .med-name {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.5;
+    }
+
+    .chips {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      background: rgba(15,159,131,.1);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .owner-mini {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(15,159,131,.1);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 39px;
+      height: 39px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary2));
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid #fff;
+      box-shadow: 0 8px 18px rgba(8,90,74,.14);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .owner-name-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .owner-name-line .owner-name-text {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      direction: auto;
+    }
+
+    .verified-badge {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0a84ff 0%, #1877f2 55%, #0b5ed7 100%);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1;
+      border: 2px solid #fff;
+      box-shadow:
+        0 6px 14px rgba(24, 119, 242, .35),
+        0 0 0 4px rgba(24, 119, 242, .08);
+      transform: translateY(1px);
+      flex-shrink: 0;
+    }
+
+    .owner-mini-text .verified-badge {
+      width: 19px;
+      height: 19px;
+      min-width: 19px;
+      font-size: 12px;
+      border-width: 2px;
+    }
+
+    .owner-mini-text {
+      min-width: 0;
+    }
+
+    .owner-mini-text strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .owner-mini-text span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .login-required-mini {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 17px;
+      background: rgba(243, 156, 18, .11);
+      border: 1px solid rgba(243, 156, 18, .18);
+      color: #835706;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .loading, .empty {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 16px;
+      text-align: center;
+      color: var(--primary);
+      font-weight: 900;
+      box-shadow: 0 10px 24px rgba(8,90,74,.06);
+    }
+
+    .spinner {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 4px solid rgba(15,159,131,.14);
+      border-top-color: var(--primary);
+      margin: 0 auto 12px;
+      animation: spin .8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 22, 18, .5);
+      z-index: 80;
+      display: none;
+    }
+
+    .drawer-backdrop.show {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 82%;
+      max-width: 330px;
+      height: 100vh;
+      background: #fff;
+      z-index: 90;
+      transform: translateX(105%);
+      transition: .22s ease;
+      padding: 18px 14px;
+      box-shadow: -20px 0 50px rgba(0,0,0,.18);
+      overflow-y: auto;
+      border-radius: 0 0 0 26px;
+    }
+
+    .drawer.show {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .drawer-head strong {
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .drawer-close {
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 14px;
+      background: #f2faf7;
+      color: var(--primary);
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      background: #f7fcfa;
+      border: 1px solid rgba(15,159,131,.1);
+      border-radius: 17px;
+      padding: 13px 12px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: 900;
+      width: 100%;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: right;
+    }
+
+    .nav-link span {
+      width: 30px;
+      height: 30px;
+      border-radius: 12px;
+      background: rgba(15,159,131,.1);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logout-link {
+      border: 1px solid rgba(220, 53, 69, .14);
+      background: #fff7f7;
+      color: #c82333;
+      margin-top: 14px;
+    }
+
+    .logout-link span {
+      background: rgba(220, 53, 69, .1);
+      color: #c82333;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 22, 18, .58);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 10px 10px max(10px, env(safe-area-inset-bottom));
+      overflow: hidden;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      max-height: calc(100dvh - 22px);
+      overflow: hidden;
+      background: #fff;
+      border-radius: 28px 28px 22px 22px;
+      box-shadow: 0 -15px 45px rgba(0,0,0,.22);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-head {
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 5;
+      padding: 12px 14px 10px;
+      border-radius: 28px 28px 0 0;
+      flex: 0 0 auto;
+    }
+
+    .handle {
+      width: 48px;
+      height: 5px;
+      border-radius: 999px;
+      background: #d8e9e4;
+      margin: 0 auto 12px;
+    }
+
+    .modal-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title-row h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.5;
+    }
+
+    .close-btn {
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 14px;
+      background: #f2faf7;
+      color: var(--primary);
+      font-size: 23px;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 0 14px 18px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    .modal-img-box {
+      height: clamp(210px, 36dvh, 300px);
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 13px;
+      flex-shrink: 0;
+    }
+
+    .owner-box {
+      background: linear-gradient(135deg, rgba(15,159,131,.1), rgba(32,201,151,.08));
+      border: 1px solid var(--border);
+      border-radius: 21px;
+      padding: 12px;
+      display: flex;
+      gap: 11px;
+      align-items: center;
+      margin-bottom: 13px;
+    }
+
+    .owner-box .avatar {
+      width: 56px;
+      height: 56px;
+    }
+
+    .owner-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .owner-info strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .owner-info span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .owner-locked-box {
+      background: rgba(243, 156, 18, .11);
+      border: 1px solid rgba(243, 156, 18, .18);
+      color: #835706;
+      border-radius: 21px;
+      padding: 13px;
+      margin-bottom: 13px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.8;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 9px;
+    }
+
+    .actions a,
+    .disabled-action {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 14px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 900;
+      border: 0;
+      font-family: inherit;
+    }
+
+    .call {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .wa {
+      background: #e8fff3;
+      color: #128c4a;
+    }
+
+    .disabled-action {
+      background: #eef3f1;
+      color: #9aa8a3;
+      cursor: not-allowed;
+      opacity: .85;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .detail {
+      background: #f7fcfa;
+      border: 1px solid rgba(15,159,131,.1);
+      border-radius: 17px;
+      padding: 11px;
+      min-height: 72px;
+    }
+
+    .detail.full {
+      grid-column: 1 / -1;
+    }
+
+    .detail label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .detail strong {
+      font-size: 14px;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+
+    .note {
+      margin-top: 13px;
+      background: rgba(243,156,18,.11);
+      color: #835706;
+      border-radius: 17px;
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.8;
+      font-weight: 800;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      right: 50%;
+      transform: translateX(50%) translateY(-120px);
+      width: calc(100% - 24px);
+      max-width: 430px;
+      background: #fff;
+      border: 1px solid rgba(243, 156, 18, .25);
+      border-right: 5px solid var(--warning);
+      color: #7a5207;
+      border-radius: 18px;
+      padding: 13px 14px;
+      box-shadow: 0 18px 42px rgba(0,0,0,.16);
+      z-index: 500;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.7;
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s ease;
+    }
+
+    .toast.show {
+      transform: translateX(50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .toast button {
+      margin-top: 8px;
+      width: 100%;
+      border: 0;
+      border-radius: 13px;
+      padding: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--primary2));
+      color: #fff;
+      font-family: inherit;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    @media (min-width: 1024px) {
+      body::before {
+        content: "هذه الصفحة مصممة للموبايل فقط";
+        position: fixed;
+        inset: 0;
+        background: var(--bg);
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+        text-align: center;
+        font-size: 22px;
+        font-weight: 900;
+        color: var(--primary);
+      }
+    }
+
+    @media (max-width: 370px) {
+      .app {
+        padding-left: 9px;
+        padding-right: 9px;
+      }
+
+      .image-box {
+        height: 235px;
+      }
+
+      .modal-img-box {
+        height: clamp(190px, 34dvh, 245px);
+      }
+
+      .details {
+        grid-template-columns: 1fr;
+      }
+
+      .brand h1 {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="toast" id="loginToast">
+    يجب تسجيل الدخول أولًا للوصول إلى هذه الصفحة أو عرض بيانات التواصل.
+    <button type="button" onclick="goToLogin()">تسجيل الدخول الآن</button>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <strong>القائمة</strong>
+      <button class="drawer-close" onclick="closeDrawer()">×</button>
+    </div>
+
+    <button class="nav-link" onclick="protectedNavigate('home.html', false)" type="button">
+      <span>🏠</span> الرئيسية
+    </button>
+
+    <button class="nav-link" onclick="protectedNavigate('medicine-upload.html')" type="button">
+      <span>➕</span> رفع دواء
+    </button>
+
+    <button class="nav-link" onclick="protectedNavigate('unused-medicine-list.html')" type="button">
+      <span>💊</span> أدويتي المتاحة
+    </button>
+
+    <button class="nav-link" onclick="protectedNavigate('receive-medicine.html')" type="button">
+      <span>📷</span> استلام دواء
+    </button>
+
+    <button class="nav-link" onclick="protectedNavigate('medicine-has-received-fetch.html')" type="button">
+      <span>✅</span> الأدوية المستلمة
+    </button>
+
+    <button class="nav-link" onclick="protectedNavigate('profile.html')" type="button">
+      <span>👤</span> الملف الشخصي
+    </button>
+
+    <button class="nav-link logout-link" onclick="logoutUser()" type="button">
+      <span>🚪</span> تسجيل خروج
+    </button>
+  </aside>
+
+  <main class="app">
+    <header class="header">
+      <div class="top-row">
+        <button class="menu-btn" onclick="openDrawer()">☰</button>
+
+        <div class="brand">
+          <h1>صيدلية فريند</h1>
+          <p>أدوية متاحة للمشاركة بالقرب منك</p>
+        </div>
+
+        <div class="profile-area" id="profileArea"></div>
+      </div>
+
+      <div class="search-box">
+        <span>🔍</span>
+        <input id="searchInput" type="text" placeholder="ابحث باسم الدواء أو المدينة..." />
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <span>الأدوية المتاحة</span>
+          <strong id="medicinesCount">0</strong>
+        </div>
+        <div class="stat">
+          <span>المناطق</span>
+          <strong id="areasCount">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <div class="section-row">
+      <h2>الأدوية المتاحة</h2>
+      <button class="refresh-btn" onclick="loadMedicines()">تحديث</button>
+    </div>
+
+    <div class="loading" id="loadingBox">
+      <div class="spinner"></div>
+      جاري تحميل الأدوية...
+    </div>
+
+    <div class="empty" id="emptyBox" style="display:none;">
+      لا توجد أدوية متاحة حاليًا
+    </div>
+
+    <section class="grid" id="grid"></section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModalFromBackdrop(event)">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="handle"></div>
+        <div class="modal-title-row">
+          <h3 id="modalTitle">تفاصيل الدواء</h3>
+          <button class="close-btn" onclick="closeModal()">×</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://r2nhhj3jzg.execute-api.us-east-1.amazonaws.com/prod/home-page";
+    const PROFILE_CACHE_KEY = "saydaleyaFriendProfileCache";
+
+    const COGNITO_DOMAIN = "https://us-east-1aiwtewtnu.auth.us-east-1.amazoncognito.com";
+    const COGNITO_CLIENT_ID = "17kjq341pk4289586qjt3uune";
+    const COGNITO_REDIRECT_URI = "https://d2n30voai8itgv.cloudfront.net";
+    const COGNITO_SCOPE = "email openid phone";
+
+    const LOGIN_URL =
+      `${COGNITO_DOMAIN}/login?client_id=${encodeURIComponent(COGNITO_CLIENT_ID)}` +
+      `&redirect_uri=${encodeURIComponent(COGNITO_REDIRECT_URI)}` +
+      `&response_type=code&scope=${encodeURIComponent(COGNITO_SCOPE)}`;
+
+    let allMedicines = [];
+    let filteredMedicines = [];
+    let sliderIndexes = {};
+    let currentUser = null;
+    let toastTimer = null;
+
+    const profileArea = document.getElementById("profileArea");
+    const grid = document.getElementById("grid");
+    const loadingBox = document.getElementById("loadingBox");
+    const emptyBox = document.getElementById("emptyBox");
+    const searchInput = document.getElementById("searchInput");
+    const medicinesCount = document.getElementById("medicinesCount");
+    const areasCount = document.getElementById("areasCount");
+    const drawer = document.getElementById("drawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const loginToast = document.getElementById("loginToast");
+
+    function getQueryParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name);
+    }
+
+    function cleanAuthCodeFromUrl() {
+      const cleanUrl = window.location.origin + window.location.pathname;
+      window.history.replaceState({}, document.title, cleanUrl);
+    }
+
+    function decodeJwtPayload(token) {
+      const parts = String(token || "").split(".");
+      if (parts.length < 2) return null;
+
+      try {
+        const base64Url = parts[1];
+        const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+        const padded = base64.padEnd(base64.length + (4 - base64.length % 4) % 4, "=");
+        const json = decodeURIComponent(
+          atob(padded)
+            .split("")
+            .map(c => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
+            .join("")
+        );
+
+        return JSON.parse(json);
+      } catch (err) {
+        console.error("JWT decode error:", err);
+        return null;
+      }
+    }
+
+    async function exchangeCodeForUserId(code) {
+      const tokenUrl = `${COGNITO_DOMAIN}/oauth2/token`;
+
+      const body = new URLSearchParams();
+      body.append("grant_type", "authorization_code");
+      body.append("client_id", COGNITO_CLIENT_ID);
+      body.append("code", code);
+      body.append("redirect_uri", COGNITO_REDIRECT_URI);
+
+      const res = await fetch(tokenUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: body.toString()
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        console.error("Cognito token error:", data);
+        throw new Error(data.error_description || data.error || "فشل تسجيل الدخول");
+      }
+
+      const payload = decodeJwtPayload(data.id_token);
+      const userId = payload?.sub || payload?.["cognito:username"] || "";
+
+      if (!userId) {
+        console.error("Cognito payload without user id:", payload);
+        throw new Error("لم يتم العثور على رقم المستخدم بعد تسجيل الدخول");
+      }
+
+      localStorage.setItem("userId", userId);
+
+      return userId;
+    }
+
+    async function handleCognitoCallback() {
+      const code = getQueryParam("code");
+      const error = getQueryParam("error");
+
+      if (error) {
+        console.error("Cognito login error:", error, getQueryParam("error_description"));
+        cleanAuthCodeFromUrl();
+        showLoginRequired();
+        return false;
+      }
+
+      if (!code) return false;
+
+      loadingBox.style.display = "block";
+      loadingBox.innerHTML = `<div class="spinner"></div> جاري إتمام تسجيل الدخول...`;
+      emptyBox.style.display = "none";
+      grid.innerHTML = "";
+
+      try {
+        await exchangeCodeForUserId(code);
+        cleanAuthCodeFromUrl();
+        window.location.replace("home.html");
+        return true;
+      } catch (err) {
+        console.error(err);
+        cleanAuthCodeFromUrl();
+        loadingBox.style.display = "none";
+        emptyBox.style.display = "block";
+        emptyBox.textContent = "تعذر إتمام تسجيل الدخول. يرجى المحاولة مرة أخرى.";
+        return false;
+      }
+    }
+
+    function getUserId() {
+      return localStorage.getItem("userId") || "";
+    }
+
+    function isLoggedIn() {
+      return !!getUserId();
+    }
+
+    function getCachedProfile() {
+      try {
+        const raw = sessionStorage.getItem(PROFILE_CACHE_KEY);
+        if (!raw) return null;
+
+        const cached = JSON.parse(raw);
+        if (!cached || cached.userId !== getUserId()) return null;
+
+        return cached;
+      } catch (err) {
+        sessionStorage.removeItem(PROFILE_CACHE_KEY);
+        return null;
+      }
+    }
+
+    function saveProfileCache(user) {
+      if (!isLoggedIn() || !user) return;
+
+      const cached = {
+        userId: getUserId(),
+        name: user.name || "",
+        profilePictureUrl: user.profilePictureUrl || "",
+        verifiedStatus: getVerifiedValue(user),
+        savedAt: Date.now()
+      };
+
+      sessionStorage.setItem(PROFILE_CACHE_KEY, JSON.stringify(cached));
+    }
+
+    function clearProfileCache() {
+      sessionStorage.removeItem(PROFILE_CACHE_KEY);
+    }
+
+    function preloadProfileImage(url) {
+      if (!url) return;
+
+      const img = new Image();
+      img.decoding = "async";
+      img.src = url;
+    }
+
+    function safe(value, fallback = "غير متوفر") {
+      if (value === null || value === undefined || value === "") return fallback;
+      return String(value);
+    }
+
+    function showLoginRequired() {
+      closeDrawer();
+
+      if (toastTimer) clearTimeout(toastTimer);
+
+      loginToast.classList.add("show");
+
+      toastTimer = setTimeout(() => {
+        loginToast.classList.remove("show");
+      }, 4200);
+    }
+
+    function goToLogin() {
+      window.location.href = LOGIN_URL;
+    }
+
+    function protectedNavigate(url, requireLogin = true) {
+      if (requireLogin && !isLoggedIn()) {
+        showLoginRequired();
+        return;
+      }
+
+      window.location.href = url;
+    }
+
+    function logoutUser() {
+      localStorage.removeItem("userId");
+      clearProfileCache();
+      window.location.href = "home.html";
+    }
+
+    function defaultAvatar(name = "م") {
+      const letter = String(name || "م").trim().charAt(0) || "م";
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f9f83"/>
+              <stop offset="100%" stop-color="#20c997"/>
+            </linearGradient>
+          </defs>
+          <rect width="120" height="120" rx="60" fill="url(#g)"/>
+          <circle cx="60" cy="43" r="23" fill="rgba(255,255,255,.92)"/>
+          <path d="M24 104c5-26 22-40 36-40s31 14 36 40" fill="rgba(255,255,255,.92)"/>
+          <text x="60" y="51" text-anchor="middle" font-size="24" font-family="Arial" font-weight="900" fill="#0f9f83">${letter}</text>
+        </svg>
+      `;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function medicineName(m) {
+      return m?.medicineInfoArabic?.["اسم الدواء"] || m?.medicineInfo?.["Medication name"] || "دواء بدون اسم";
+    }
+
+    function expiry(m) {
+      return m?.medicineInfoArabic?.["تاريخ الانتهاء"] || m?.medicineInfo?.["Expiration date"] || "غير متوفر";
+    }
+
+    function production(m) {
+      return m?.medicineInfoArabic?.["تاريخ الإنتاج"] || m?.medicineInfo?.["Production date"] || "غير متوفر";
+    }
+
+    function formName(m) {
+      return m?.medicineInfoArabic?.["الشكل الدوائي"] || m?.medicineInfo?.["Medication physical form"] || "غير متوفر";
+    }
+
+    function originalCount(m) {
+      return m?.medicineInfoArabic?.["عدد الأقراص الأصلي"] || m?.medicineInfo?.["Original number of tablets/pills"] || "غير متوفر";
+    }
+
+    function normalizePhone(phone) {
+      if (!phone) return "";
+      let p = String(phone).trim().replace(/\s+/g, "");
+      if (p.startsWith("+")) return p;
+      if (p.startsWith("0")) return "+2" + p;
+      return p;
+    }
+
+    function whatsappPhone(phone) {
+      return normalizePhone(phone).replace("+", "");
+    }
+
+    function renderProfile() {
+      if (!isLoggedIn()) {
+        clearProfileCache();
+        profileArea.innerHTML = `<button class="sign-in-btn" onclick="goToLogin()">Sign in</button>`;
+        return;
+      }
+
+      const cached = getCachedProfile();
+      const profileName = currentUser?.name || cached?.name || "م";
+      const profileUrl = currentUser?.profilePictureUrl || cached?.profilePictureUrl || "";
+      const fallback = defaultAvatar(profileName);
+      const img = profileUrl || fallback;
+
+      profileArea.innerHTML = `
+        <div class="profile-avatar" onclick="location.href='profile.html'" title="${profileName}">
+          <img
+            src="${img}"
+            alt="profile"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+            onerror="this.onerror=null;this.src='${fallback}'"
+          >
+        </div>
+      `;
+
+      if (profileUrl) preloadProfileImage(profileUrl);
+    }
+
+    function openDrawer() {
+      drawer.classList.add("show");
+      drawerBackdrop.classList.add("show");
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove("show");
+      drawerBackdrop.classList.remove("show");
+    }
+
+    function imageHtml(url, name) {
+      if (!url) {
+        return `
+          <div class="no-img">
+            <div class="no-img-icon">💊</div>
+            <div>${safe(name, "صورة الدواء")}</div>
+          </div>
+        `;
+      }
+
+      return `<img class="med-img" src="${url}" alt="${name}" onerror="this.parentElement.innerHTML='<div class=&quot;no-img&quot;><div class=&quot;no-img-icon&quot;>💊</div><div>تعذر تحميل الصورة</div></div>'">`;
+    }
+
+    function avatarHtml(url, name) {
+      const fallback = defaultAvatar(name);
+      return `
+        <div class="avatar">
+          <img src="${url || fallback}" alt="profile" onerror="this.src='${fallback}'">
+        </div>
+      `;
+    }
+
+    function getVerifiedValue(data) {
+      if (!data || typeof data !== "object") return false;
+
+      return (
+        data.verifiedStatus ??
+        data["Verified Status"] ??
+        data.verified_status ??
+        data.isVerified ??
+        data.verified ??
+        false
+      );
+    }
+
+    function isVerified(value) {
+      if (value === true) return true;
+      if (value === false || value === null || value === undefined) return false;
+
+      const text = String(value).trim().toLowerCase();
+
+      return [
+        "true",
+        "1",
+        "yes",
+        "verified",
+        "موثق",
+        "تم التوثيق"
+      ].includes(text);
+    }
+
+    function verifiedBadgeHtml(data) {
+      return isVerified(getVerifiedValue(data))
+        ? `<span class="verified-badge" title="حساب موثق">✓</span>`
+        : "";
+    }
+
+    function ownerNameWithBadgeHtml(ownerName, ownerData) {
+      return `
+        <span class="owner-name-line">
+          <span class="owner-name-text">${ownerName}</span>
+          ${verifiedBadgeHtml(ownerData)}
+        </span>
+      `;
+    }
+
+    function ownerMiniHtml(m) {
+      if (!isLoggedIn()) {
+        return `
+          <div class="login-required-mini">
+            بيانات صاحب الدواء ووسائل التواصل تظهر بعد تسجيل الدخول.
+          </div>
+        `;
+      }
+
+      const ownerName = safe(m?.owner?.name, "صاحب الدواء");
+      const ownerImg = m?.owner?.profilePictureUrl || null;
+
+      return `
+        <div class="owner-mini">
+          ${avatarHtml(ownerImg, ownerName)}
+          <div class="owner-mini-text">
+            <strong>${ownerNameWithBadgeHtml(ownerName, m?.owner)}</strong>
+            <span>${safe(m.governorate)} - ${safe(m.city)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function modalOwnerHtml(m) {
+      if (!isLoggedIn()) {
+        return `
+          <div class="owner-locked-box">
+            يجب تسجيل الدخول أولًا لعرض اسم صاحب الدواء ورقم الهاتف ووسائل التواصل.
+            <div class="actions">
+              <button class="disabled-action" type="button" disabled>اتصال</button>
+              <button class="disabled-action" type="button" disabled>واتساب</button>
+            </div>
+          </div>
+        `;
+      }
+
+      const ownerName = safe(m?.owner?.name, "صاحب الدواء");
+      const ownerPhone = safe(m?.owner?.phone_number, "");
+      const ownerImg = m?.owner?.profilePictureUrl || null;
+
+      return `
+        <div class="owner-box">
+          ${avatarHtml(ownerImg, ownerName)}
+          <div class="owner-info">
+            <strong>${ownerNameWithBadgeHtml(ownerName, m?.owner)}</strong>
+            <span>${safe(m.governorate)} - ${safe(m.city)}</span>
+            <span>${ownerPhone || "رقم التواصل غير متوفر"}</span>
+
+            ${ownerPhone ? `
+              <div class="actions">
+                <a class="call" href="tel:${normalizePhone(ownerPhone)}">اتصال</a>
+                <a class="wa" target="_blank" href="https://wa.me/${whatsappPhone(ownerPhone)}">واتساب</a>
+              </div>
+            ` : `
+              <div class="actions">
+                <button class="disabled-action" type="button" disabled>اتصال</button>
+                <button class="disabled-action" type="button" disabled>واتساب</button>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    async function loadMedicines() {
+      loadingBox.style.display = "block";
+      emptyBox.style.display = "none";
+      grid.innerHTML = "";
+
+      try {
+        const userId = getUserId();
+
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            userId: userId || null
+          })
+        });
+
+        const raw = await res.json();
+        const data = typeof raw.body === "string" ? JSON.parse(raw.body) : raw;
+
+        currentUser = data.currentUser || null;
+        if (currentUser) {
+          saveProfileCache(currentUser);
+          preloadProfileImage(currentUser.profilePictureUrl);
+        }
+
+        allMedicines = Array.isArray(data.medicines) ? data.medicines : [];
+
+        renderProfile();
+        applySearch();
+
+      } catch (err) {
+        console.error(err);
+        allMedicines = [];
+        currentUser = null;
+        renderProfile();
+        renderMedicines();
+        emptyBox.style.display = "block";
+        emptyBox.textContent = "حدث خطأ أثناء تحميل البيانات";
+      } finally {
+        loadingBox.style.display = "none";
+      }
+    }
+
+    function applySearch() {
+      const q = searchInput.value.trim().toLowerCase();
+
+      filteredMedicines = allMedicines.filter(m => {
+        const text = [
+          medicineName(m),
+          m.city,
+          m.governorate,
+          isLoggedIn() ? m?.owner?.name : ""
+        ].join(" ").toLowerCase();
+
+        return !q || text.includes(q);
+      });
+
+      renderMedicines();
+    }
+
+    function renderStats() {
+      medicinesCount.textContent = filteredMedicines.length;
+
+      const areas = new Set(
+        filteredMedicines
+          .map(m => `${safe(m.governorate, "")}-${safe(m.city, "")}`)
+          .filter(v => v !== "-")
+      );
+
+      areasCount.textContent = areas.size;
+    }
+
+    function renderMedicines() {
+      renderStats();
+      grid.innerHTML = "";
+
+      if (!filteredMedicines.length) {
+        emptyBox.style.display = "block";
+        return;
+      }
+
+      emptyBox.style.display = "none";
+
+      filteredMedicines.forEach((m, i) => {
+        const id = m.medicineId || `med-${i}`;
+        const imgs = Array.isArray(m.images) && m.images.length ? m.images : [{ imageUrl: null, imageNumber: 1 }];
+        const current = Math.min(sliderIndexes[id] || 0, imgs.length - 1);
+        sliderIndexes[id] = current;
+
+        const name = medicineName(m);
+        const img = imgs[current];
+
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="image-box" onclick="openDetails('${id}')">
+            ${imageHtml(img?.imageUrl, name)}
+
+            ${imgs.length > 1 ? `
+              <button class="arrow right" ${current === 0 ? "disabled" : ""} onclick="event.stopPropagation(); changeSlide('${id}', -1)">‹</button>
+              <button class="arrow left" ${current === imgs.length - 1 ? "disabled" : ""} onclick="event.stopPropagation(); changeSlide('${id}', 1)">›</button>
+              <div class="counter">${current + 1} / ${imgs.length}</div>
+            ` : ""}
+          </div>
+
+          <div class="card-body" onclick="openDetails('${id}')">
+            <h3 class="med-name">${name}</h3>
+
+            <div class="chips">
+              <span class="chip">⏳ ${expiry(m)}</span>
+              <span class="chip">📍 ${safe(m.city)}</span>
+            </div>
+
+            ${ownerMiniHtml(m)}
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    function changeSlide(id, dir) {
+      const m = filteredMedicines.find(x => String(x.medicineId) === String(id));
+      if (!m || !Array.isArray(m.images)) return;
+
+      const current = sliderIndexes[id] || 0;
+      const next = current + dir;
+
+      if (next < 0 || next >= m.images.length) return;
+
+      sliderIndexes[id] = next;
+      renderMedicines();
+    }
+
+    function openDetails(id) {
+      const m = filteredMedicines.find(x => String(x.medicineId) === String(id));
+      if (!m) return;
+
+      const name = medicineName(m);
+      const imgs = Array.isArray(m.images) && m.images.length ? m.images : [{ imageUrl: null, imageNumber: 1 }];
+      const current = Math.min(sliderIndexes[id] || 0, imgs.length - 1);
+      sliderIndexes[id] = current;
+
+      modalTitle.textContent = name;
+
+      modalBody.innerHTML = `
+        <div class="image-box modal-img-box">
+          ${imageHtml(imgs[current]?.imageUrl, name)}
+
+          ${imgs.length > 1 ? `
+            <button class="arrow right" ${current === 0 ? "disabled" : ""} onclick="event.stopPropagation(); modalChangeSlide('${id}', -1)">‹</button>
+            <button class="arrow left" ${current === imgs.length - 1 ? "disabled" : ""} onclick="event.stopPropagation(); modalChangeSlide('${id}', 1)">›</button>
+            <div class="counter">${current + 1} / ${imgs.length}</div>
+          ` : ""}
+        </div>
+
+        ${modalOwnerHtml(m)}
+
+        <div class="details">
+          <div class="detail full">
+            <label>اسم الدواء</label>
+            <strong>${name}</strong>
+          </div>
+
+          <div class="detail">
+            <label>تاريخ الصلاحية</label>
+            <strong>${expiry(m)}</strong>
+          </div>
+
+          <div class="detail">
+            <label>تاريخ الإنتاج</label>
+            <strong>${production(m)}</strong>
+          </div>
+
+          <div class="detail">
+            <label>المحافظة</label>
+            <strong>${safe(m.governorate)}</strong>
+          </div>
+
+          <div class="detail">
+            <label>المدينة</label>
+            <strong>${safe(m.city)}</strong>
+          </div>
+
+          <div class="detail">
+            <label>الشكل الدوائي</label>
+            <strong>${formName(m)}</strong>
+          </div>
+
+          <div class="detail">
+            <label>عدد الأقراص الأصلي</label>
+            <strong>${originalCount(m)}</strong>
+          </div>
+
+          <div class="detail">
+            <label>عدد الشرائط</label>
+            <strong>${safe(m.stripsCount)}</strong>
+          </div>
+        </div>
+
+        <div class="note">
+          تأكد من حالة الدواء وتاريخ الصلاحية قبل الاستلام، ولا تستخدم أي دواء إلا بعد مراجعة مختص عند الحاجة.
+        </div>
+      `;
+
+      modalBackdrop.classList.add("show");
+      document.body.style.overflow = "hidden";
+    }
+
+    function modalChangeSlide(id, dir) {
+      const m = filteredMedicines.find(x => String(x.medicineId) === String(id));
+      if (!m || !Array.isArray(m.images)) return;
+
+      const current = sliderIndexes[id] || 0;
+      const next = current + dir;
+
+      if (next < 0 || next >= m.images.length) return;
+
+      sliderIndexes[id] = next;
+      openDetails(id);
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("show");
+      document.body.style.overflow = "";
+    }
+
+    function closeModalFromBackdrop(e) {
+      if (e.target === modalBackdrop) closeModal();
+    }
+
+    searchInput.addEventListener("input", applySearch);
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeModal();
+        closeDrawer();
+        loginToast.classList.remove("show");
+      }
+    });
+
+    (async function initPage() {
+      renderProfile();
+
+      const redirectedAfterLogin = await handleCognitoCallback();
+      if (redirectedAfterLogin) return;
+
+      loadMedicines();
+    })();
+  </script>
+</body>
+</html>
